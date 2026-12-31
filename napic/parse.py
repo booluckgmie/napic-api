@@ -8,6 +8,8 @@ from io import BytesIO
 
 import pandas as pd
 
+from . import treat
+
 SUFFIX = {".1": "price", ".3": "rent"}
 # Columns before the first year column: price sheets have 4, rental sheets 2.
 LEADING = {"price": ["name", "sample_size", "avg_land_sm", "avg_floor_sm"],
@@ -97,7 +99,7 @@ def find_header(df, dataset, report_year):
     return None
 
 
-def parse_sheet(df, dataset, report_year):
+def parse_sheet(df, dataset, report_year, state=None):
     head = find_header(df, dataset, report_year)
     if head is None:
         return None
@@ -107,7 +109,7 @@ def parse_sheet(df, dataset, report_year):
     pct_col = max(years) + 1
     # Ignore everything right of the table (notes and working columns).
     df = df.iloc[:, :pct_col + (2 if dataset == "rent" else 1)]
-    rows, location, ptype = [], None, None
+    rows, location, ptype, parent = [], None, None, None
     for r in range(start, len(df)):
         cells = list(df.iloc[r])
         above = list(df.iloc[r - 1])
@@ -119,10 +121,16 @@ def parse_sheet(df, dataset, report_year):
         if all(blank(v) for v in cells[1:]):  # heading row
             if NOTE.match(name):
                 continue
+            if state and not name.isupper():
+                if treat.is_place(state, name):
+                    location, parent = name, None
+                elif not treat.FLOOR.match(name):
+                    parent = name  # a scheme that has floors or blocks under it
+                continue
             if AREA.match(name) and not name.isupper() and (opens_block or re.match(r"(mukim|bahagian|daerah|se[ck])", name, re.I)):
                 location = name
             elif name.isupper():
-                ptype = property_type(name)
+                ptype, parent = property_type(name), None
             elif opens_block and len(name) <= 60 and not re.search(r"\d", name):
                 location = name
             continue
@@ -132,6 +140,10 @@ def parse_sheet(df, dataset, report_year):
         # Skip sub-header rows such as '(s.m)': nothing numeric anywhere.
         if all(x is None for x in info.values()) and all(p[0] is None for p in parsed.values()):
             continue
+        if treat.FLOOR.match(name):
+            name = f"{parent} ({name})" if parent else name
+        else:
+            parent = None
         pct = signed(cells[pct_col]) if pct_col < len(cells) else None
         has_yield = dataset == "rent" and pct_col + 1 < len(cells)
         gross = signed(cells[pct_col + 1]) if has_yield else None
@@ -151,7 +163,7 @@ def parse_sheet(df, dataset, report_year):
     return rows
 
 
-def parse_workbook(content: bytes, report_year: int):
+def parse_workbook(content: bytes, report_year: int, state: str = None):
     """Return (rows, report) where report lists what was and was not parsed."""
     xls = pd.ExcelFile(BytesIO(content))
     rows, report = [], {"sheets": xls.sheet_names, "parsed": [], "unrecognised": []}
@@ -163,7 +175,7 @@ def parse_workbook(content: bytes, report_year: int):
         title = " ".join(str(v) for v in df.iloc[:5].values.ravel() if isinstance(v, str)).lower()
         if re.search(r"(prices|rentals?) of", title) and "residential" not in title:
             continue  # e.g. 'Prices of Shop' numbered like a rental sheet
-        out = parse_sheet(df, dataset, report_year)
+        out = parse_sheet(df, dataset, report_year, state)
         if out:
             for row in out:
                 row["sheet"] = sheet
@@ -171,4 +183,4 @@ def parse_workbook(content: bytes, report_year: int):
             report["parsed"].append(sheet)
         else:
             report["unrecognised"].append(sheet)
-    return rows, report
+    return (treat.apply(state, rows) if state else rows), report

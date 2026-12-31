@@ -125,12 +125,37 @@ def test_insights_helpers():
     import pandas as pd
     from napic import insights
     geo = insights.districts()
-    lookup, members = insights.area_lookup(geo)
-    assert insights.area_of("SELANGOR", "Hulu Langat", lookup) == "Ulu Langat"
-    assert insights.area_of("SARAWAK", "Bahagian Miri", lookup) == "Miri"
-    assert insights.area_of("WP KUALA LUMPUR", "Mukim Batu", lookup) == "Kuala Lumpur"
+    members = insights.areas_of(geo)
     assert len(members[("SARAWAK", "Miri")]) == 5
     assert insights.group("DOUBLE STOREY SEMI-DETACHED") == "semi"
     pairs = pd.DataFrame({"report_year": [2019] * 20 + [2020] * 20, "ratio": [1.1] * 20 + [1.0] * 20})
     assert insights.chain(pairs) == {2018: 100.0, 2019: 110.0, 2020: 110.0}
     assert insights.chain(pairs.head(5)) == {}
+
+
+def test_place_treatment():
+    from napic import treat
+    assert treat.district_of("MELAKA", "Melaka Town") == "Melaka Tengah"
+    assert treat.district_of("SELANGOR", "Hulu Langat") == "Ulu Langat"
+    assert treat.district_of("SARAWAK", "Bahagian Miri") == "Miri"
+    assert treat.district_of("NEGERI SEMBILAN", "Cempaka Court") is None
+    names = ["PPA1M Larai Presint 6", "PPA1M Larai", "Putrajaya Precinct 15", "Unknown Court"]
+    rows = treat.apply("WP PUTRAJAYA", [{"scheme": n, "location": None} for n in names])
+    assert [r["location"] for r in rows] == ["Presint 6", "Presint 6", "Presint 15", None]
+    assert {r["district"] for r in rows} == {"Putrajaya"}
+
+
+def test_floor_rows_keep_their_scheme():
+    from napic.parse import parse_workbook
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "1.3"
+    for row in (["x"], [], [], [], [], ["Scheme", "Floor", 2024, 2025], [], ["FLAT"], [], ["Seremban"],
+                ["Cempaka Court"], ["Ground Floor", 60, 500, 550], ["1st Floor", 60, 450, 500],
+                ["Taman Lain", 70, 600, 600]):
+        ws.append(row)
+    buf = io.BytesIO()
+    wb.save(buf)
+    rows, _ = parse_workbook(buf.getvalue(), 2025, "NEGERI SEMBILAN")
+    assert {r["district"] for r in rows} == {"Seremban"}
+    assert sorted({r["scheme"] for r in rows}) == ["Cempaka Court (1st Floor)", "Cempaka Court (Ground Floor)", "Taman Lain"]

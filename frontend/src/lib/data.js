@@ -1,4 +1,5 @@
-export const MIN_HOMES = 10; // below this an area shows "not enough data"
+export const MIN_HOMES = 3; // below this there is no answer
+export const SMALL = 10; // below this the answer carries a warning
 export const GROUPS = ["all", "terrace", "highrise", "semi", "detached"];
 
 const cache = new Map();
@@ -12,7 +13,25 @@ export function getJSON(url) {
   return cache.get(url);
 }
 
-/** Sorted latest-year values for one area and home type. */
+const GROUP_KEYS = ["terrace", "highrise", "semi", "detached", "other"];
+const asc = (a, b) => a - b;
+
+/** The same shape as a district entry, built from the schemes of one precinct or mukim. */
+export function narrow(area, schemes, place, recent, year) {
+  const own = schemes.filter((s) => s.l === place);
+  const groups = Object.fromEntries(GROUP_KEYS.map((g) => [g, {
+    price: own.filter((s) => s.g === g && s.py).map((s) => s.p[s.py]).sort(asc),
+    rent: own.filter((s) => s.g === g && s.ry).map((s) => s.r[s.ry]).sort(asc),
+  }]));
+  const pairs = own.flatMap((s) => {
+    const both = Object.keys(s.p).filter((y) => s.r[y] && y > year - recent).sort();
+    const y = both[both.length - 1];
+    return y ? [[s.p[y], s.r[y], s.g]] : [];
+  });
+  return { ...area, name: `${place}, ${area.name}`, groups, pairs };
+}
+
+/** Sorted recent values for one area and home type. */
 export function values(area, group, kind) {
   if (group !== "all") return area.groups[group][kind];
   return Object.values(area.groups).flatMap((g) => g[kind]).sort((a, b) => a - b);

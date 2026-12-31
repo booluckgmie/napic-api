@@ -102,9 +102,10 @@ def upload(year: int = Form(...), state: str = Form(...), file: UploadFile = Fil
 
 def filters(state: Optional[str] = None, year: Optional[int] = None,
             report_year: Optional[int] = None, location: Optional[str] = None,
-            property_type: Optional[str] = None, q: Optional[str] = None, latest: bool = True):
+            property_type: Optional[str] = None, q: Optional[str] = None, latest: bool = True,
+            district: Optional[str] = None):
     return dict(state=state, year=year, report_year=report_year, location=location,
-                property_type=property_type, q=q, latest=latest)
+                property_type=property_type, q=q, latest=latest, district=district)
 
 
 @app.get("/summary/{dataset}")

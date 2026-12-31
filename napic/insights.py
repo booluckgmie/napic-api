@@ -10,26 +10,15 @@ import re
 import pandas as pd
 
 from . import store
+from .treat import DIVISIONS, SINGLE
 
 OUT = store.ROOT / "frontend" / "public" / "insights"
 GEO = store.ROOT / "geo"
 
 STATE_NAMES = {"W.P. KUALA LUMPUR": "WP KUALA LUMPUR", "W.P. LABUAN": "WP LABUAN",
                "W.P. PUTRAJAYA": "WP PUTRAJAYA"}
-SINGLE = {"WP KUALA LUMPUR": "Kuala Lumpur", "WP PUTRAJAYA": "Putrajaya",
-          "WP LABUAN": "Labuan", "PERLIS": "Perlis"}
-DIVISIONS = {
-    "Kuching": "Kuching Bau Lundu", "Samarahan": "Samarahan Asajaya Simunjan",
-    "Serian": "Serian Tebedu", "Sri Aman": "Sri Aman|Lubok Antu",
-    "Betong": "Betong Saratok Pusa Kabong", "Sarikei": "Sarikei Maradong Julau Pakan",
-    "Sibu": "Sibu Kanowit Selangau", "Mukah": "Mukah Dalat Daro Matu Tanjung Manis",
-    "Bintulu": "Bintulu Tatau Sebauh", "Kapit": "Kapit Song Belaga Bukit Mabong",
-    "Miri": "Miri Marudi Subis Beluru Telang Usan", "Limbang": "Limbang Lawas",
-}
-ALIASES = {"ipoh city": "kinta", "larut matang": "larut dan matang", "hulu langat": "ulu langat",
-           "hulu selangor": "ulu selangor", "kuala terenganu": "kuala terengganu",
-           "bandar baru": "bandar baharu", "jajajah tumpat": "tumpat"}
 MIN_PAIRS = 20  # fewer matched schemes than this and a yearly change is noise
+RECENT = 3  # a scheme not listed this year keeps its latest figure from this many years
 
 
 def group(ptype):
@@ -54,31 +43,20 @@ def districts():
     return geo
 
 
-def area_lookup(geo):
-    """(state, normalised NAPIC location) -> area name, and area -> member districts."""
-    members, lookup = {}, {}
+def areas_of(geo):
+    """(state, area) -> member districts; tags each map shape with its area."""
+    members = {}
     for f in geo["features"]:
         state, district = f["properties"]["state"], f["properties"]["district"]
         if state in SINGLE:
             area = SINGLE[state]
         elif state == "SARAWAK":
-            area = next(d for d, names in DIVISIONS.items()
-                        if re.search(rf"(^|[ |]){district}($|[ |])", names))
+            area = next(d for d, names in DIVISIONS.items() if district in names.split("|"))
         else:
             area = district
-            lookup[(state, district.lower())] = area
         members.setdefault((state, area), []).append(district)
         f["properties"]["area"] = f"{state}|{area}"
-    for d in DIVISIONS:
-        lookup[("SARAWAK", d.lower())] = d
-    return lookup, members
-
-
-def area_of(state, location, lookup):
-    if state in SINGLE:
-        return SINGLE[state]
-    s = re.sub(r"^(jajahan|daerah|bahagian)\s+", "", " ".join(str(location or "").split()).lower())
-    return lookup.get((state, ALIASES.get(s, s)))
+    return members
 
 
 def load():
@@ -129,9 +107,9 @@ def medians(v):
 
 def build():
     geo = districts()
-    lookup, members = area_lookup(geo)
+    members = areas_of(geo)
     raw = load()
-    raw["area"] = [area_of(s, l, lookup) for s, l in zip(raw.state, raw.location)]
+    raw["area"] = raw.district
     df = latest_only(raw).dropna(subset=["value_mid"])
     pairs = matched_pairs(raw)
     last = int(df.period_year.max())
@@ -157,32 +135,46 @@ def build():
             entry["history"][ds] = medians(v)
             entry["index"][ds] = chain(pairs[(pairs.dataset == ds) & (pairs.state == state)
                                              & (pairs.area == area)])
-        for g in ("terrace", "highrise", "semi", "detached", "other"):
-            entry["groups"][g] = {
-                "price": sorted(int(x) for x in price[(price.grp == g) & (price.period_year == last)].value_mid),
-                "rent": sorted(int(x) for x in rent[(rent.grp == g) & (rent.period_year == last)].value_mid),
-            }
         p19 = price[price.period_year == 2019].value_mid
         entry["multiple2019"] = (round(float(p19.median()) / (12 * income), 1)
                                  if income and len(p19) >= MIN_PAIRS else None)
 
         schemes = {}
-        for r in a.itertuples():
-            key = (r.scheme, r.property_type, r.location if state == "WP KUALA LUMPUR" else "")
+        for r in a.sort_values(["period_year", "scheme", "property_type"], kind="stable").itertuples():
+            place = r.location if isinstance(r.location, str) else None
+            key = (r.scheme, r.property_type, place if state in SINGLE else None)
             s = schemes.setdefault(key, {"n": r.scheme, "t": r.property_type, "g": r.grp,
-                                         "l": r.location, "p": {}, "r": {}, "y": None, "s": None})
-            s["p" if r.dataset == "price" else "r"][int(r.period_year)] = int(r.value_mid)
-            if r.period_year == last:
+                                         "l": place, "p": {}, "r": {}, "y": None, "s": None})
+            year = int(r.period_year)
+            s["p" if r.dataset == "price" else "r"][year] = int(r.value_mid)
+            if year > last - RECENT:  # rows are in year order, so later years overwrite
                 if r.dataset == "rent" and pd.notna(r.gross_yield_pct):
                     s["y"] = round(float(r.gross_yield_pct), 1)
                 if r.dataset == "price" and pd.notna(r.sample_size):
                     s["s"] = int(r.sample_size)
-        current = [s for s in schemes.values() if last in s["p"] or last in s["r"]]
-        # Buy-or-rent needs both figures for the same scheme.
-        entry["pairs"] = [[s["p"][last], s["r"][last], s["g"]] for s in current
-                          if last in s["p"] and last in s["r"]]
+        current = []
+        for s in schemes.values():
+            for ds, col in (("p", "py"), ("r", "ry")):
+                recent = [y for y in s[ds] if y > last - RECENT]
+                s[col] = max(recent) if recent else None
+            if s["py"] or s["ry"]:
+                current.append(s)
+        for g in ("terrace", "highrise", "semi", "detached", "other"):
+            entry["groups"][g] = {
+                "price": sorted(s["p"][s["py"]] for s in current if s["g"] == g and s["py"]),
+                "rent": sorted(s["r"][s["ry"]] for s in current if s["g"] == g and s["ry"]),
+            }
+        # Buy-or-rent needs both figures for the same scheme in the same year.
+        entry["pairs"] = []
+        for s in current:
+            both = [y for y in s["p"] if y in s["r"] and y > last - RECENT]
+            if both:
+                entry["pairs"].append([s["p"][max(both)], s["r"][max(both)], s["g"]])
         yields = [s["y"] for s in current if s["y"]]
         entry["yield"] = round(float(pd.Series(yields).median()), 1) if len(yields) >= 5 else None
+        places = sorted({s["l"] for s in current if s["l"]},
+                        key=lambda p: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", p)])
+        entry["places"] = places if state in SINGLE and len(places) > 1 else []
         (OUT / "schemes" / f"{entry['slug']}.json").write_text(
             json.dumps(current, separators=(",", ":")), encoding="utf-8")
         areas.append(entry)
@@ -214,6 +206,7 @@ def build():
     summary = {
         "year": last,
         "areas": areas,
+        "recent": RECENT,
         "types": types,
         "market": market,
         "states": states,

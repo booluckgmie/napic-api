@@ -23,7 +23,7 @@ STATES = ["JOHOR", "KEDAH", "KELANTAN", "MELAKA", "NEGERI SEMBILAN", "PAHANG", "
 ALIASES = {"WP KL": "WP KUALA LUMPUR", "WPKL": "WP KUALA LUMPUR", "KUALA LUMPUR": "WP KUALA LUMPUR",
            "LABUAN": "WP LABUAN", "PUTRAJAYA": "WP PUTRAJAYA", "N. SEMBILAN": "NEGERI SEMBILAN"}
 COLS = ["url", "state", "dataset", "report_year", "period_year", "property_type", "location",
-        "scheme", "sample_size", "avg_land_sm", "avg_floor_sm", "value_raw", "value_min",
+        "district", "scheme", "sample_size", "avg_land_sm", "avg_floor_sm", "value_raw", "value_min",
         "value_max", "value_mid", "change_pct", "gross_yield_pct", "years_inferred", "sheet"]
 
 
@@ -147,7 +147,7 @@ def download(url, retries=3):
 def save(con, url, year, state, content):
     from .parse import parse_workbook  # needs pandas; not installed on Vercel
 
-    rows, report = parse_workbook(content, year)
+    rows, report = parse_workbook(content, year, state)
     status = "ok" if rows and not report["unrecognised"] else "partial" if rows else "no_data"
     with con:
         con.execute("DELETE FROM observations WHERE url=?", (url,))
@@ -184,11 +184,12 @@ def ingest(years=None, states=None, progress=None):
 
 
 def query(dataset, state=None, year=None, report_year=None, location=None,
-          property_type=None, q=None, latest=True, limit=100, offset=0):
+          district=None, property_type=None, q=None, latest=True, limit=100, offset=0):
     where, args = ["dataset=?"], [dataset]
     for clause, val in [("state=?", norm_state(state) if state else None),
                         ("period_year=?", year), ("report_year=?", report_year),
                         ("location LIKE ?", f"%{location}%" if location else None),
+                        ("district LIKE ?", district or None),
                         ("property_type LIKE ?", f"%{property_type}%" if property_type else None),
                         ("scheme LIKE ?", f"%{q}%" if q else None)]:
         if val is not None:

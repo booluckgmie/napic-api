@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
+import { Houses, Strip } from "../components/Charts.jsx";
 import MapScene from "../components/MapScene.jsx";
-import Tank from "../components/Tank.jsx";
 import Schemes from "../components/Schemes.jsx";
 import History from "../components/History.jsx";
+import Tabs from "../components/Tabs.jsx";
 import { budgetFor, countAtMost, instalment, quantile } from "../lib/finance.js";
-import { areaAt, getJSON, GROUPS, MIN_HOMES, values } from "../lib/data.js";
+import { areaAt, getJSON, GROUPS, MIN_HOMES, narrow, SMALL, values } from "../lib/data.js";
 import { rm, titleCase } from "../lib/format.js";
 
 const DEFAULTS = { a: "SELANGOR|Petaling", i: 8000, g: "all", m: "afford" };
@@ -44,6 +45,8 @@ export default function Explore({ t }) {
   const [kind, setKind] = useState("price");
   const [ask, setAsk] = useState({ price: 450000, rent: 1600 });
   const [note, setNote] = useState("");
+  const [schemes, setSchemes] = useState({ slug: null, list: [] });
+  const [place, setPlace] = useState("");
   const set = (patch) => { setNote(""); setState((s) => ({ ...s, ...patch })); };
 
   useEffect(() => {
@@ -55,7 +58,17 @@ export default function Explore({ t }) {
   const budget = budgetFor(state.i, loan);
   const view = { ...state, loan, kind, ask, budget };
   const areas = data?.areas ?? [];
-  const area = areas.find((a) => a.id === state.a) ?? areas[0];
+  const district = areas.find((a) => a.id === state.a) ?? areas[0];
+  const slug = district?.slug;
+  useEffect(() => {
+    let live = true;
+    setPlace("");
+    if (slug) getJSON(`/insights/schemes/${slug}.json`).then((list) => live && setSchemes({ slug, list })).catch(() => {});
+    return () => { live = false; };
+  }, [slug]);
+  const list = schemes.slug === slug ? schemes.list : [];
+  const chosen = district && district.places.includes(place) && list.length ? place : "";
+  const area = chosen ? narrow(district, list, chosen, data.recent, data.year) : district;
   const here = area ? score(area, view) : null;
 
   const { scores, labels } = useMemo(() => {
@@ -88,19 +101,18 @@ export default function Explore({ t }) {
     () => setNote(t.locateFail));
 
   const share = async () => {
-    const q = new URLSearchParams({ a: area.id, i: state.i, g: state.g, m: state.m });
+    const q = new URLSearchParams({ a: district.id, i: state.i, g: state.g, m: state.m });
     const url = `${location.origin}${location.pathname}#/explore?${q}`;
     try { await navigator.clipboard.writeText(url); setNote(t.copied); } catch { setNote(url); }
   };
 
   return (
-    <main>
-      <section className="hero">
-        <div data-tour="map" className="scene-wrap">
-          <MapScene geo={geo} scores={scores} labels={labels} selected={area.id} label={t.map}
-            onSelect={(id) => areas.some((a) => a.id === id) && set({ a: id })} />
-          <div className="legend glass">{t.legendLow}<span />{t.legendHigh}</div>
-        </div>
+    <main className="explore">
+      <div data-tour="map" className="scene-wrap">
+        <MapScene geo={geo} scores={scores} labels={labels} selected={district.id} label={t.map}
+          onSelect={(id) => (areas.some((a) => a.id === id) ? set({ a: id }) : setNote(t.emptyArea))} />
+        <div className="legend glass">{t.legendLow}<span />{t.legendHigh}</div>
+      </div>
 
         <div className="panel glass">
           <div className="seg" role="tablist" data-tour="modes">
@@ -110,12 +122,10 @@ export default function Explore({ t }) {
           </div>
 
           <div className="answer" aria-live="polite">
-            <div>
               <div className="big" key={state.m + area.id}>{pct == null ? "–" : pct}<small>%</small></div>
               <p className="lead">{here ? heroText : t.noData}</p>
-              {here && <p className="meta">{t.homesCounted(here.n)}</p>}
-            </div>
-            <Tank level={here?.value} label={heroText} />
+              {here && <p className="meta">{t.homesCounted(here.n)} · {data.year - data.recent + 1}–{data.year}{here.n < SMALL ? ` · ${t.small}` : ""}</p>}
+            <Houses share={here?.value} label={heroText} caption={here ? t.outOfTen(Math.round(here.value * 10)) : null} />
           </div>
           {alert && <p className="alert">{alert}</p>}
 
@@ -127,9 +137,13 @@ export default function Explore({ t }) {
             </dl>
           )}
           {here && state.m === "fair" && (
-            <dl className="facts">
-              <div><dt>{t.middle}</dt><dd>{rm(quantile(here.list, 0.25))} – {rm(quantile(here.list, 0.75))}</dd></div>
-            </dl>
+            <>
+              <Strip low={here.list[0]} q1={quantile(here.list, 0.25)} q3={quantile(here.list, 0.75)} high={here.list[here.list.length - 1]}
+                value={ask[kind]} format={rm} labels={{ all: t.middle, you: t.yourFigure, middle: t.middleHalf }} />
+              <dl className="facts">
+                <div><dt>{t.middle}</dt><dd>{rm(quantile(here.list, 0.25))} – {rm(quantile(here.list, 0.75))}</dd></div>
+              </dl>
+            </>
           )}
           {state.m === "buyrent" && <p className="meta">{t.buyNote}{area.yield ? ` ${t.yield(area.yield)}.` : ""}</p>}
 
@@ -161,16 +175,25 @@ export default function Explore({ t }) {
 
             <div className="pick">
               <label><span>{t.allStates}</span>
-                <select value={area.state} onChange={(e) => set({ a: areas.find((a) => a.state === e.target.value).id })}>
+                <select value={district.state} onChange={(e) => set({ a: areas.find((a) => a.state === e.target.value).id })}>
                   {stateNames.map((s) => <option key={s} value={s}>{titleCase(s)}</option>)}
                 </select>
               </label>
               <label><span>{t.area}</span>
-                <select value={area.id} onChange={(e) => set({ a: e.target.value })}>
-                  {areas.filter((a) => a.state === area.state).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+                <select value={district.id} onChange={(e) => set({ a: e.target.value })}>
+                  {areas.filter((a) => a.state === district.state).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
                 </select>
               </label>
             </div>
+
+            {district.places.length > 0 && (
+              <label><span>{t.place}</span>
+                <select value={chosen} onChange={(e) => setPlace(e.target.value)}>
+                  <option value="">{t.allPlaces}</option>
+                  {district.places.map((p) => <option key={p} value={p}>{p}</option>)}
+                </select>
+              </label>
+            )}
 
             <div className="row wrap">
               <button className="ghost" onClick={locate}>{t.locate}</button>
@@ -197,18 +220,19 @@ export default function Explore({ t }) {
             )}
           </div>
         </div>
-      </section>
 
-      <section className="below">
-        <Schemes t={t} area={area} year={data.year} group={state.g} budget={state.m === "afford" ? budget : null} />
-        <History t={t} area={area} state={data.states[area.state]}
-          onUseIncome={(i) => { set({ i: Math.min(40000, Math.max(1500, Math.round(i / 500) * 500)), m: "afford" }); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
-      </section>
-
-      <footer>
-        <p>{t.source} ({data.year}). {t.disclaimer}</p>
-        <p>Boundaries and income: DOSM data-open (CC BY 4.0).</p>
-      </footer>
+      <div className="side">
+        <Tabs tabs={[
+          { id: "homes", label: t.tabHomes, body: (
+            <Schemes t={t} all={list} place={chosen} areaKey={slug} year={data.year} group={state.g} budget={state.m === "afford" ? budget : null} />
+          ) },
+          { id: "history", label: t.historyTitle, body: (
+            <History t={t} area={district} state={data.states[district.state]}
+              onUseIncome={(i) => { set({ i: Math.min(40000, Math.max(1500, Math.round(i / 500) * 500)), m: "afford" }); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
+          ) },
+        ]} />
+        <p className="meta note">{t.source} ({data.year}). {t.disclaimer} Boundaries and income: DOSM data-open (CC BY 4.0).</p>
+      </div>
     </main>
   );
 }

@@ -1,4 +1,5 @@
 import { rm } from "../lib/format.js";
+import { Bars } from "./Charts.jsx";
 
 const change = (a, b) => (a && b ? `${b >= a ? "+" : "−"}${Math.abs((b / a - 1) * 100).toFixed(0)}%` : null);
 
@@ -11,17 +12,11 @@ export default function History({ t, area, state, onUseIncome }) {
   const same = change(index[2019], index[last]);
 
   return (
-    <div className="card glass">
+    <div>
       <h2>{t.historyTitle}: {area.name}</h2>
-      {med && same && <p>{t.surprise(med, same)}</p>}
-      <table>
-        <thead><tr><th>{t.year}</th><th>{t.median}</th><th>{t.same}{own ? "" : ` (${area.state})`}</th></tr></thead>
-        <tbody>
-          {years.map((y) => (
-            <tr key={y}><td>{y}</td><td>{rm(area.history.price[y])}</td><td>{index[y]?.toFixed(1) ?? "–"}</td></tr>
-          ))}
-        </tbody>
-      </table>
+      {med && same && <p>{t.surprise(med, same)}{own ? "" : ` (${area.state})`}</p>}
+      <p className="meta">{t.typicalByYear}</p>
+      <Bars items={years.map((y) => ({ key: y, label: y, value: area.history.price[y], display: rm(area.history.price[y]) }))} />
       <p className="meta">{t.historyNote}</p>
       {area.income2019 && (
         <>

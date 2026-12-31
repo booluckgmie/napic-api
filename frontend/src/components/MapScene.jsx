@@ -14,10 +14,7 @@ const layers = () => ({
 });
 const MALAYSIA = [[0.8, 99.6], [7.4, 119.4]];
 
-/** Room the floating hero panel takes, so the area in view is not hidden behind it. */
-const padding = () => window.innerWidth >= 1024
-  ? { paddingTopLeft: [488, 80], paddingBottomRight: [32, 32] }
-  : { padding: [16, 16] };
+const padding = () => ({ padding: [24, 24] });
 
 export default function MapScene({ geo, scores, labels, selected, onSelect, label }) {
   const box = useRef(null), map = useRef(null), shapes = useRef(null);

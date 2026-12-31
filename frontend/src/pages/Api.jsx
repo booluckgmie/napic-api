@@ -41,10 +41,12 @@ export default function Api() {
 
   return (
     <main className="doc">
+      <div className="intro">
       <h1>Open data API</h1>
       <p>Free, no key, read-only. Unofficial copy of NAPIC's "Jadual Harga dan Sewa" tables. <a href="/docs">Full reference (OpenAPI)</a>.</p>
+      </div>
 
-      <section className="card glass">
+      <section className="card glass try">
         <h2>Try it</h2>
         <label><span>Request</span>
           <select value={path} onChange={(e) => { setPath(e.target.value); setOut(""); }}>
@@ -56,6 +58,7 @@ export default function Api() {
         {out && <pre className="result" tabIndex={0}>{out}</pre>}
       </section>
 
+      <div className="rest">
       <section className="card glass">
         <h2>Copy into your tool</h2>
         <p className="meta">Python</p>
@@ -91,6 +94,7 @@ export default function Api() {
           <li>A scheme counts once whether it had one transaction or a hundred. See <code>sample_size</code>.</li>
         </ul>
       </section>
+      </div>
     </main>
   );
 }

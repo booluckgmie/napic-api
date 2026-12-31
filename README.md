@@ -11,6 +11,7 @@ A React app with three tabs: Dashboard (national analytics), Explore (affordabil
     ├── api/index.py                    Vercel function (FastAPI)
     ├── napic/
     │   ├── parse.py                    workbook to rows
+    │   ├── treat.py                    district, precinct and scheme-name clean-up
     │   ├── store.py                    SQLite and the CSV snapshot
     │   ├── insights.py                 analytics for the dashboard
     │   └── api.py                      REST endpoints
@@ -23,7 +24,7 @@ A React app with three tabs: Dashboard (national analytics), Explore (affordabil
     │   └── src/
     │       ├── App.jsx, main.jsx, i18n.js
     │       ├── pages/                  Dashboard.jsx, Explore.jsx, Api.jsx
-    │       ├── components/             MapScene, Tank, Schemes, History, Tutorial
+    │       ├── components/             MapScene, Charts, Schemes, History, Tabs, Tutorial
     │       ├── lib/                    finance.js, data.js, format.js
     │       └── styles/                 tokens.css, app.css
     ├── docs/ANALYSIS.md
@@ -43,9 +44,10 @@ A React app with three tabs: Dashboard (national analytics), Explore (affordabil
 
 | Width | Layout |
 |---|---|
-| 1024px and up | Explore: map fills the screen, glass answer panel floats left; budget list and history side by side below. Dashboard: two columns of cards |
-| 640 to 1023px | Explore: map on top, answer and controls in two columns, lists stacked. Dashboard: one column |
-| Under 640px | Map, answer, controls and lists in one column |
+| 1280px and up | Everything fits the window. Explore: answer, map, tabbed lists. Dashboard: headline, tables, tabbed insights |
+| 1024 to 1279px | Fits the window. Dashboard moves the insight tabs under the tables |
+| 640 to 1023px | One column that scrolls; answer and controls side by side |
+| Under 640px | One column |
 
 ## Coverage in catalog.csv
 
@@ -107,6 +109,8 @@ Parser rules that differ from the notebooks:
 - Sheets titled for non-residential property are skipped (Putrajaya 2021 sheet `2.3` is shop prices).
 - Columns right of the table are ignored (Selangor 2019 sheet `4.3` has working columns with their own year headers).
 - Change above 200% and gross yield above 50% are left blank (Putrajaya 2019 has prices in the change column).
+- `district` is added to every row (`napic/treat.py`). Putrajaya's precinct comes from the scheme name, and floor rows keep the name of their scheme.
+- Explore uses each scheme's latest figure from the last three years. National figures on the Dashboard use the latest year only.
 - Property type spellings are merged, e.g. `SEMI - DETACH` and `SEMI-DETACHED`.
 
 Known limits:
