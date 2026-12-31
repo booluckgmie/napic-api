@@ -36,6 +36,7 @@ Search page: http://127.0.0.1:8000/
 - The workflow runs Mondays at 10:17 MYT, or by hand from the Actions tab. It runs from the default branch only, and needs read and write permission under Settings -> Actions -> General -> Workflow permissions.
 - In Vercel, import this repo with no build settings. Each data commit redeploys it.
 - On Vercel, `/ingest` and `/upload` return 403. The function rebuilds SQLite in `/tmp` from `data/` on a cold start.
+- A run fails if any workbook cannot be downloaded or fully parsed. Data already held for a failed download is kept.
 - The catalog is static. Add a new year's file links to `catalog.csv` when NAPIC publishes them.
 
 ## Endpoints
@@ -68,4 +69,4 @@ Known limits:
 - Location is the district or mukim heading above the scheme, and its wording varies between states.
 - The 2022 notebook row counts (7,049 price, 4,408 rent, 13 states) have not been compared.
 - The transaction data page (napic.jpph.gov.my/ms/data-transaksi) is not included.
-- Not yet run on Vercel or GitHub Actions.
+- The collect workflow ran on GitHub Actions on 31 December 2026 and read all 111 files. Not yet run on Vercel.

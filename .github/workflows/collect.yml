@@ -35,7 +35,11 @@ jobs:
           YEAR: ${{ inputs.year }}
           STATE: ${{ inputs.state }}
         run: |
-          python cli.py ingest ${YEAR:+--year "$YEAR"} ${STATE:+--state "$STATE"}
+          rc=0
+          python cli.py ingest ${YEAR:+--year "$YEAR"} ${STATE:+--state "$STATE"} || rc=$?
+          # 2 = some files were not read: commit the rest, then fail at the end.
+          if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then exit "$rc"; fi
+          echo "INGEST_RC=$rc" >> "$GITHUB_ENV"
           python cli.py export
           python cli.py coverage | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit changes (only if data changed)
@@ -46,10 +50,9 @@ jobs:
           if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
           git commit -m "data: update NAPIC snapshot ($(date -u +%Y-%m-%d))"
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push
-      - name: Fail if nothing could be read
+      - name: Fail if any file was not read
         run: |
-          python - <<'PY'
-          import json, sys
-          files = json.load(open("data/files.json"))
-          sys.exit(0 if any(f["rows"] for f in files) else "no workbook could be downloaded and parsed")
-          PY
+          if [ "$INGEST_RC" != 0 ]; then
+            echo "::error::not every workbook was read; see the Download and parse step"
+            exit 1
+          fi

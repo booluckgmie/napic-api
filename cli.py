@@ -1,6 +1,7 @@
 """python cli.py ingest [--year 2022 ...] [--state "WP KL" ...] | export | coverage"""
 import argparse
 import json
+import sys
 
 from napic import store
 
@@ -12,6 +13,11 @@ a = p.parse_args()
 if a.command == "ingest":
     res = store.ingest(a.year, a.state, lambda n, t, r: print(f"{n}/{t} {r['status']:8} {r['rows']:6} {r['url']}"))
     print(json.dumps({s: sum(r["status"] == s for r in res) for s in ("ok", "partial", "no_data", "failed")}))
+    for r in res:
+        if r["status"] != "ok":
+            print(f"{r['status']}: {r['url']} {r.get('error', '')}")
+    if not res or any(r["status"] != "ok" for r in res):
+        sys.exit(2)  # 2 = ran to the end, but not every file was read
 elif a.command == "export":
     store.export()
 else:
