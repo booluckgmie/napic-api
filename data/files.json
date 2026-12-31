@@ -1,0 +1,890 @@
+[
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/johor/Jadual Harga dan Sewa Johor.xlsx",
+  "year": 2019,
+  "state": "JOHOR",
+  "status": "ok",
+  "rows": 3242,
+  "sha256": "4e28e8a1187b0119c0031d14e7d96ef4a597f139c6546cdd7c40416a20bb1491"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/kedah/158927300728810.JadualHargadanSewaKedah.xlsx",
+  "year": 2019,
+  "state": "KEDAH",
+  "status": "ok",
+  "rows": 1502,
+  "sha256": "5cd4d4c6e1087c3293e2bb5d18983d8f835d00635fa978e20bc607e77af0f552"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/kelantan/158927227406313.JadualHargadanSewaKelantan.xlsx",
+  "year": 2019,
+  "state": "KELANTAN",
+  "status": "ok",
+  "rows": 964,
+  "sha256": "59e3a17a8f7960b48b23098b97bd76cc88d0188d7b96a47d8980e1e264cd293c"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/melaka/15892729316499.JadualHargaDanSewaMelaka.xlsx",
+  "year": 2019,
+  "state": "MELAKA",
+  "status": "ok",
+  "rows": 1062,
+  "sha256": "a9c516d50b11b9528d901e527f53a7ab9006e32e898241972888bd20e61f3143"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/negeri sembilan/1589272522763JadualHarga&SewaNegeriSembilan.xlsx",
+  "year": 2019,
+  "state": "NEGERI SEMBILAN",
+  "status": "ok",
+  "rows": 1958,
+  "sha256": "81bad8430de756df1a878297521999ad1ffd4b75ec4f898b7510bcdeac340a54"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/pahang/158927307674611.JadualHargadanSewaPahang.xlsx",
+  "year": 2019,
+  "state": "PAHANG",
+  "status": "ok",
+  "rows": 1608,
+  "sha256": "dca8b956f0e85c2cb297ed7af7e436b96e6d848f97eca719c3586e09506a6d1d"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/perak/15892726864387.JadualHarga&SewaPerak.xls",
+  "year": 2019,
+  "state": "PERAK",
+  "status": "ok",
+  "rows": 3010,
+  "sha256": "a1bdba146861aac8db488e90e762c975e0fe2bb5421aade28a3aa4fb3c237266"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/perlis/158927195573614.JadualHargadanSewaPerlis.xlsx",
+  "year": 2019,
+  "state": "PERLIS",
+  "status": "ok",
+  "rows": 532,
+  "sha256": "d17fbb1584fb3af3972f7a871e442620ec2d8ba2a6b3e0e3ae30f73afd8d65aa"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/pulau pinang/15892728346696.JadualHarga&SewaPulauPinang.xlsx",
+  "year": 2019,
+  "state": "PULAU PINANG",
+  "status": "ok",
+  "rows": 2440,
+  "sha256": "7a16dbe303e1b17d261786d961e4e246e02ece4f3594c1bca682117bdf125d11"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/sabah/158927259979815.JadualHarga&SewaSabah.xlsx",
+  "year": 2019,
+  "state": "SABAH",
+  "status": "ok",
+  "rows": 1180,
+  "sha256": "9c2dfdd574cfc2d4a0c17688b17ba523bb54f4f53a0e2665b1d5105d68d7453c"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/sarawak/158927315222916.JadualHarga&SewaSarawak.xlsx",
+  "year": 2019,
+  "state": "SARAWAK",
+  "status": "ok",
+  "rows": 1606,
+  "sha256": "39b92e89eacdc6b0fbaebd9be30470b742e2eb72da11f3d510619e3729a17715"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/selangor/15892732897444.JadualHargadanSewaSelangor.xlsx",
+  "year": 2019,
+  "state": "SELANGOR",
+  "status": "ok",
+  "rows": 5796,
+  "sha256": "dc0eca1f4158fd3fdfd2c0ab99be728df86ae719d29729f4309e03940d7faf1b"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/terengganu/158927244352012.JadualHargadanSewaTerengganu.xlsx",
+  "year": 2019,
+  "state": "TERENGGANU",
+  "status": "ok",
+  "rows": 780,
+  "sha256": "ff5a97247eb6e29dd113b86583b650fd0c08856cad50024741436c4598e478fd"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/wp kl/15892721881811.JadualHarga&SewaWPKualaLumpur.xlsx",
+  "year": 2019,
+  "state": "WP KUALA LUMPUR",
+  "status": "ok",
+  "rows": 1944,
+  "sha256": "505c01f55b5c38ed32cfd95de837440d733c7f5eadf7f6d5e804d57f5dad6da3"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/wp labuan/15892732235573.JadualHarga&SewaLabuan.xls",
+  "year": 2019,
+  "state": "WP LABUAN",
+  "status": "ok",
+  "rows": 196,
+  "sha256": "d74bf311242b186253a914f32a72328fe216c5882c37b937b65e66844b03c2a2"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2019/wp putrajaya/15892727641082.JadualHarga&SewaPutrajaya.xlsx",
+  "year": 2019,
+  "state": "WP PUTRAJAYA",
+  "status": "ok",
+  "rows": 46,
+  "sha256": "0b088b6acfb88001ecc61d7e8aad39d35bbc1dfd84e01f98fc414dd47df6c2f7"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/johor/16176948983745.JadualHarga&SewaJohor.xls",
+  "year": 2020,
+  "state": "JOHOR",
+  "status": "ok",
+  "rows": 2784,
+  "sha256": "c1d456a582b5b425f52e58e341d7899a1ae1a002b777155a3dc2301b81f546f5"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/kedah/161769695681210.JadualHarga&SewaKedah.xls",
+  "year": 2020,
+  "state": "KEDAH",
+  "status": "ok",
+  "rows": 1500,
+  "sha256": "9d0bc948721d8f79a2c23f7cb0b5ef3f8fe9d14cca76bd649e87fcc3baeb2080"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/kelantan/161769787009213.JadualHarga&SewaKelantan.xls",
+  "year": 2020,
+  "state": "KELANTAN",
+  "status": "ok",
+  "rows": 1024,
+  "sha256": "1c673a45c47e28d93886fa6a859f5195a8e38fc68190eca2d831dbfdff0e97b4"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/melaka/16176967038579.JadualHarga&SewaMelaka.xls",
+  "year": 2020,
+  "state": "MELAKA",
+  "status": "ok",
+  "rows": 890,
+  "sha256": "84af871be68fcb1fc63716839aa71318dd2a7ecff6d0a632237b03bb3377eea1"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/negeri sembilan/16176965256988.JadualHarga&SewaNegeriSembilan.xls",
+  "year": 2020,
+  "state": "NEGERI SEMBILAN",
+  "status": "ok",
+  "rows": 1738,
+  "sha256": "9d9cabb1f1c6990e721b2c752ea9a036d49af925c6e0034069ff3948bd7eab53"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/pahang/161769717260611.JadualHarga&SewaPahang.xls",
+  "year": 2020,
+  "state": "PAHANG",
+  "status": "ok",
+  "rows": 1658,
+  "sha256": "f203588f7361596082f5a61a572d31f3fa0a4b7c850fddd46ea9d60e78ea3669"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/perak/16176963059467jadualhargasewaperak.xls",
+  "year": 2020,
+  "state": "PERAK",
+  "status": "ok",
+  "rows": 2272,
+  "sha256": "dbb0ffeee6f3d33dd2c8d5b618546800c25ef5716d0da8537a8c4ddeba9109c8"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/perlis/161769800211314.JadualHarga&SewaPerlis.xls",
+  "year": 2020,
+  "state": "PERLIS",
+  "status": "ok",
+  "rows": 514,
+  "sha256": "ad15e1ea4e04a667a1b6cb4e36fa950d5b39954697905e84d17f29d247c322a6"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/pulau pinang/16176959730096.JadualHarga&SewaPulauPinang.xls",
+  "year": 2020,
+  "state": "PULAU PINANG",
+  "status": "ok",
+  "rows": 2268,
+  "sha256": "6911e8b94c659c4c111c8a61820fe0a032536ec7d51b7277bf8058415f7c0ee1"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/sabah/161769814352915.JadualHarga&SewaSabah.xls",
+  "year": 2020,
+  "state": "SABAH",
+  "status": "ok",
+  "rows": 1522,
+  "sha256": "40e1fce2e75ac0190947da9009d0d0acf822b53d71fcde281464a03d22873644"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/sarawak/161769832640516.JadualHarga&SewaSarawak.xls",
+  "year": 2020,
+  "state": "SARAWAK",
+  "status": "ok",
+  "rows": 1986,
+  "sha256": "d94af1be2de99dc51dfc246d44e2fcc13e59ee8518fd7ae831aa0f4f7aa5975a"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/selangor/16176946684574.JadualHarga&SewaSelangor.xls",
+  "year": 2020,
+  "state": "SELANGOR",
+  "status": "ok",
+  "rows": 6472,
+  "sha256": "a2dc58a49652140413f973c94b069d0b426dc427938b7dac3442b63b01e09803"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/terengganu/161769732941012.JadualHarga&SewaTerengganu.xls",
+  "year": 2020,
+  "state": "TERENGGANU",
+  "status": "ok",
+  "rows": 958,
+  "sha256": "af92c6587bf1808859df8cd25097813b24c20d47dc528264e1e370b4a53aacf4"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/wp kl/16176943222951.JadualHarga&SewaWPKL.xls",
+  "year": 2020,
+  "state": "WP KUALA LUMPUR",
+  "status": "ok",
+  "rows": 2260,
+  "sha256": "7fcb10fb8a953641a36b363885b272f84a5c401cfb0b4f8c363b2b3ee9ebb28a"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/wp labuan/16176955136373.JadualHarga&SewaWPLabuan.xls",
+  "year": 2020,
+  "state": "WP LABUAN",
+  "status": "ok",
+  "rows": 200,
+  "sha256": "20c9f1d4305385219e736b7063e2680850fa239f0dd6eeade048aaef8e6c2a90"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2020/wp putrajaya/16176940750332.JadualHarga&SewaWPPutrajaya.xls",
+  "year": 2020,
+  "state": "WP PUTRAJAYA",
+  "status": "ok",
+  "rows": 86,
+  "sha256": "b74f17b42dadc5d8bbd95816bff9d6412fc8bd29a9a36f8aab58297f2bb5c055"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/johor/1648820823510JadualHargadanSewaJohorLPH2021.xlsx",
+  "year": 2021,
+  "state": "JOHOR",
+  "status": "ok",
+  "rows": 3206,
+  "sha256": "6651245a17adabe33514d8ef0b069fc0d86cf93422bb96cd79f3917996d139b6"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/kedah/1648822106119JadualHargadanSewaKedahLPH2021.xlsx",
+  "year": 2021,
+  "state": "KEDAH",
+  "status": "ok",
+  "rows": 1762,
+  "sha256": "43f1cb422ac1b3ad2619672b0854a7d43241d1d0962afc56c73917ade076e1d8"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/kelantan/1648822774269JadualHargadanSewaKelantanLPH2021.xlsx",
+  "year": 2021,
+  "state": "KELANTAN",
+  "status": "ok",
+  "rows": 1224,
+  "sha256": "77dae039f54a199c4c7e24951c9e0a384eae10ce7a4b72d60e753dc039e53d4f"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/melaka/1648821869351JadualHargadanSewaMelakaLPH2021.xlsx",
+  "year": 2021,
+  "state": "MELAKA",
+  "status": "ok",
+  "rows": 1452,
+  "sha256": "9640199a61b43cea52aa1ccca2fe03a3ef8d636aec496a4c61ed401501b140c3"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/negeri sembilan/1648821668788JadualHargadanSewaNegeriSembilanLPH2021.xlsx",
+  "year": 2021,
+  "state": "NEGERI SEMBILAN",
+  "status": "ok",
+  "rows": 1764,
+  "sha256": "eae59d3c81034746622319471d5299ec2117c8a3434cefa2e54673932d22eb35"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/pahang/1648822355055JadualHargadanSewaPahangLPH2021.xlsx",
+  "year": 2021,
+  "state": "PAHANG",
+  "status": "ok",
+  "rows": 1646,
+  "sha256": "fdebd5854664ec9949e170f605c984ece00ef2b0a2973e3b148db9649cdf8158"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/perak/1648821420948JadualHargadanSewaPerakLPH2021.xlsx",
+  "year": 2021,
+  "state": "PERAK",
+  "status": "ok",
+  "rows": 2704,
+  "sha256": "3f847a1442157bf74644806ae0b377078ded3723b2f1dc83e414b2dcfa30b1cd"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/perlis/1648822979984JadualHargadanSewaPerlisLPH2021.xlsx",
+  "year": 2021,
+  "state": "PERLIS",
+  "status": "ok",
+  "rows": 600,
+  "sha256": "fe815e060e0a5f97a8780498a29a8478ac89d192e611e8f06ed7642c21ea0c37"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/pulau pinang/1648821146684JadualHarga&SewaPulauPinangLPH2021.xls",
+  "year": 2021,
+  "state": "PULAU PINANG",
+  "status": "ok",
+  "rows": 2374,
+  "sha256": "b3591868ca3b8ae04ed24c7916a016fe0ab055a428545ac59e5c60750f9ef770"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/sabah/1648823158041JadualHargadanSewaSabahLPH2021.xlsx",
+  "year": 2021,
+  "state": "SABAH",
+  "status": "ok",
+  "rows": 1536,
+  "sha256": "e1ad5974ced437b0d62f570a7be256cd715af28b2b33c35d2bd3631f243fbe0f"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/sarawak/1648823488177JadualHargadanSewaSarawakLPH2021.xlsx",
+  "year": 2021,
+  "state": "SARAWAK",
+  "status": "ok",
+  "rows": 2534,
+  "sha256": "d2caf9995adec76b250f000e037304c7db40042ae0ba919fd4cf1267d9795fab"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/selangor/1648820529659JadualHargadanSewaSelangorLPH2021.xlsx",
+  "year": 2021,
+  "state": "SELANGOR",
+  "status": "ok",
+  "rows": 6626,
+  "sha256": "104500dbbc18963ca510673ce5a2b39e9b907426d0b3705d6522ad03d63edee8"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/terengganu/1648822606003JadualHargadanSewaTerengganuLPH2021.xlsx",
+  "year": 2021,
+  "state": "TERENGGANU",
+  "status": "ok",
+  "rows": 814,
+  "sha256": "d166052dbedf995794696ef00f44dfddeb42685b83351e8c8438a53731ff125c"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/wp kl/1648819459602JadualHargadanSewaWPKualaLumpurLPH2021.xlsx",
+  "year": 2021,
+  "state": "WP KUALA LUMPUR",
+  "status": "ok",
+  "rows": 2576,
+  "sha256": "387b8dda626396b2bd5c9b426d50bb22f9274bef3bb6b13830727e7431024206"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/wp labuan/1648820062471JadualHargadanSewaWPLabuanLPH2021.xlsx",
+  "year": 2021,
+  "state": "WP LABUAN",
+  "status": "ok",
+  "rows": 216,
+  "sha256": "488cf2f217908b2fdb51b2c5a8e15d2354d90cf699c7dd117a9d3cea06dd7ec9"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2021/wp putrajaya/1648819854846JadualHargadanSewaWPPutrajayaLPH2021.xlsx",
+  "year": 2021,
+  "state": "WP PUTRAJAYA",
+  "status": "ok",
+  "rows": 40,
+  "sha256": "d9c369aef67cf17576c642c9c4f8351e313194b1b27882034159e0a42deae250"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/JOHOR/Jadual Harga dan Sewa Johor LPH 2022.xlsx",
+  "year": 2022,
+  "state": "JOHOR",
+  "status": "ok",
+  "rows": 3404,
+  "sha256": "36ac9437430c76b9c3dd432b94b9aaa00210094f9f58b5160b63290b746a9417"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/KEDAH/Jadual Harga dan Sewa Kedah LPH 2022.xlsx",
+  "year": 2022,
+  "state": "KEDAH",
+  "status": "ok",
+  "rows": 2370,
+  "sha256": "2c4a3e18f581b6d1ca0263a56729c5afc463918329a98928aaddcc2b11ac90ea"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/KELANTAN/Jadual Harga dan Sewa Kelantan LPH 2022.xlsx",
+  "year": 2022,
+  "state": "KELANTAN",
+  "status": "ok",
+  "rows": 1234,
+  "sha256": "0db8180e6fc7d06be27e41b6f82e87d704ee2bdd9d0555c994a73f0d21e01f87"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/MELAKA/Jadual Harga dan Sewa Melaka LPH 2022.xlsx",
+  "year": 2022,
+  "state": "MELAKA",
+  "status": "ok",
+  "rows": 1400,
+  "sha256": "15e661160ccb9a7eb6e33e13768482d7429ba61950a89fb1f21c4ff91fbdfd06"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/NEGERI SEMBILAN/Jadual Harga dan Sewa N. Sembilan LPH 2022.xlsx",
+  "year": 2022,
+  "state": "NEGERI SEMBILAN",
+  "status": "ok",
+  "rows": 1882,
+  "sha256": "aaf1bb5e81e236ce0399d97c6bd9e0d270821553f94145863a32dabe53747ea9"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/PAHANG/Jadual Harga dan Sewa Pahang LPH 2022.xlsx",
+  "year": 2022,
+  "state": "PAHANG",
+  "status": "ok",
+  "rows": 1962,
+  "sha256": "bae8f9ad7faa24526d6b2e6627d1f7d31525ebd4e4ba61fd689d19105f13d1b0"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/PERAK/Jadual Harga dan Sewa Perak LPH 2022.xlsx",
+  "year": 2022,
+  "state": "PERAK",
+  "status": "ok",
+  "rows": 3386,
+  "sha256": "89ed29d9b06283edbec978fa6c77fddb87d6e66314353db81b16f8ff3a38aad5"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/PERLIS/Jadual Harga dan Sewa Perlis LPH 2022.xlsx",
+  "year": 2022,
+  "state": "PERLIS",
+  "status": "ok",
+  "rows": 576,
+  "sha256": "f0bb94f0b5888b5f96aa4ebf9736db6dae480bb5d1b32115fb1a3fc06f1fa682"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/PULAU PINANG/Jadual Harga dan Sewa Pulau Pinang LPH 2022.xls",
+  "year": 2022,
+  "state": "PULAU PINANG",
+  "status": "ok",
+  "rows": 2458,
+  "sha256": "8681dcef7a7b1fd8190e97a3b5453bd49d95a6875ba48437445eb3ce7d9185b1"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/SABAH/Jadual Harga dan Sewa Sabah LPH 2022.xlsx",
+  "year": 2022,
+  "state": "SABAH",
+  "status": "ok",
+  "rows": 1988,
+  "sha256": "4b80dda35d4f09aa6cc0882d3f7b709dc68a32c696fa40da3efe994061015515"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/SARAWAK/Jadual Harga dan Sewa Sarawak LPH 2022.xlsx",
+  "year": 2022,
+  "state": "SARAWAK",
+  "status": "ok",
+  "rows": 2010,
+  "sha256": "a497f21f8e0bcc323117a86dec13a945f5cce84d0d8b9196234d6378c208f107"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/SELANGOR/Jadual Harga dan Sewa Selangor LPH 2022.xlsx",
+  "year": 2022,
+  "state": "SELANGOR",
+  "status": "ok",
+  "rows": 7452,
+  "sha256": "bf9708b36ac93438670ad0ebdc4df764ab8feb95d12d301fcfc1f0fa1943d4a2"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/TERENGGANU/Jadual Harga dan Sewa Terengganu LPH 2022.xlsx",
+  "year": 2022,
+  "state": "TERENGGANU",
+  "status": "ok",
+  "rows": 990,
+  "sha256": "c5f5433d55b5f379ad0572c30098a760d3746622749f8e8efc2087bd0931a873"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/WP KL/Jadual Harga dan Sewa WPKL LPH 2022.xlsx",
+  "year": 2022,
+  "state": "WP KUALA LUMPUR",
+  "status": "ok",
+  "rows": 2796,
+  "sha256": "eb9f424ae11d847143d0251302768f4ebd992af22a0480450cad7eb48c204c50"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/WP LABUAN/Jadual Harga dan Sewa  Labuan LPH 2022.xlsx",
+  "year": 2022,
+  "state": "WP LABUAN",
+  "status": "ok",
+  "rows": 206,
+  "sha256": "b7ac9bb7b880c1bf949b92df683f61d2ffa4497164c735c63d9a777e062e321a"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2022/WP PUTRAJAYA/Jadual Harga dan Sewa Putrajaya LPH 2022.xlsx",
+  "year": 2022,
+  "state": "WP PUTRAJAYA",
+  "status": "ok",
+  "rows": 76,
+  "sha256": "acf4846c3217696e222ff89d00fd6748545e303f864a24f2671625bd1be4f438"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_Johor.xlsx",
+  "year": 2023,
+  "state": "JOHOR",
+  "status": "ok",
+  "rows": 3826,
+  "sha256": "621957dbb58d23c15eda2e9dc421c86586db858bc5333695f48856edb02cdeaa"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_Kedah.xlsx",
+  "year": 2023,
+  "state": "KEDAH",
+  "status": "ok",
+  "rows": 2728,
+  "sha256": "e6878c1d5c04eb2e6dfe79d1e05c74b108b17906bc0eab369d12d2c6422d33c7"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_Melaka.xlsx",
+  "year": 2023,
+  "state": "MELAKA",
+  "status": "ok",
+  "rows": 1504,
+  "sha256": "675807f0a64eb950511985b5176c1cdb3690671743131374b807c3cd2856d483"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_Negeri Sembilan.xlsx",
+  "year": 2023,
+  "state": "NEGERI SEMBILAN",
+  "status": "ok",
+  "rows": 1814,
+  "sha256": "15805a8f8f9c46e5f3ff39041c17a0d03dc089f73d17315436a243c4d24eb41d"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_Pahang.xlsx",
+  "year": 2023,
+  "state": "PAHANG",
+  "status": "ok",
+  "rows": 2062,
+  "sha256": "94ebe96fc1295e9b0ecacf8760d7d6e788cbd32d71c31801bbf3e2d4eedc5cab"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_Perak.xlsx",
+  "year": 2023,
+  "state": "PERAK",
+  "status": "ok",
+  "rows": 3192,
+  "sha256": "fb643613c89865dd4e98d8ddf90c544fb2f2a3fb9620f20361d43d0928fbfa70"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_Perlis.xlsx",
+  "year": 2023,
+  "state": "PERLIS",
+  "status": "ok",
+  "rows": 558,
+  "sha256": "dc9b806700116bd1a1513801cbc3401a1de13173655177849b0ee4560eb7d82b"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_ Pulau Pinang.xls",
+  "year": 2023,
+  "state": "PULAU PINANG",
+  "status": "ok",
+  "rows": 2506,
+  "sha256": "c80c140826f0f560f12e7242ad4fe91ebea34bc8334c450a7a44ae2195a92b3a"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_Sabah.xlsx",
+  "year": 2023,
+  "state": "SABAH",
+  "status": "ok",
+  "rows": 1904,
+  "sha256": "e818f1c9097e5960cf5b552dfc3a0b2afdf7429000095ec4fa92abdaed031a29"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_Sarawak.xlsx",
+  "year": 2023,
+  "state": "SARAWAK",
+  "status": "ok",
+  "rows": 2622,
+  "sha256": "ef81e72c6557f74e38f94ffb0f702c4e2e54064923260e1611daa92c32763adb"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_Selangor.xlsx",
+  "year": 2023,
+  "state": "SELANGOR",
+  "status": "ok",
+  "rows": 7826,
+  "sha256": "ea44dee537de49c5930b675620bacbed696089d3845d90311b662f736ff4394e"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_Terengganu.xlsx",
+  "year": 2023,
+  "state": "TERENGGANU",
+  "status": "ok",
+  "rows": 992,
+  "sha256": "41006f406e88927f223959e88b0b26c16ddf99e193d2a190173ce4264c423054"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_WPKL.xlsx",
+  "year": 2023,
+  "state": "WP KUALA LUMPUR",
+  "status": "ok",
+  "rows": 2952,
+  "sha256": "284553264ea5fabc16036e288d62dd8bf4a28793fad5dcc02ff7869b46987225"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_W.P Labuan.xlsx",
+  "year": 2023,
+  "state": "WP LABUAN",
+  "status": "ok",
+  "rows": 190,
+  "sha256": "372c71c0e473968d7538d7dd37e6f8c384f00ff7428190857e362e4451fcd99c"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/pasaran-harta-tanah/laporan-pasaran-harta-tahunan/2024/Jadual Harga dan Sewa LPH 2023_WP Putrajaya.xlsx",
+  "year": 2023,
+  "state": "WP PUTRAJAYA",
+  "status": "ok",
+  "rows": 84,
+  "sha256": "fe77636c10cc8b2177e0e324929736297c256dab9f1853d16e0ca3bd94fd4b2c"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Southern Region Wilayah Selatan/Q4 2024/Jadual Harga dan Sewa Johor 2024.xlsx",
+  "year": 2024,
+  "state": "JOHOR",
+  "status": "ok",
+  "rows": 3834,
+  "sha256": "8ab9def948276b598e480d4daec11f9d01303ee93b0d554ff1f428084b60cb84"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Northern Region Wilayah Timur/Q4 2024/Jadual Harga dan Sewa Kedah 2024.xlsx",
+  "year": 2024,
+  "state": "KEDAH",
+  "status": "ok",
+  "rows": 2330,
+  "sha256": "9abf4dc4e135d5bfff1603534af60e4417a31afc0cb4fcde3c39607e54974f59"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/East Coast Region Wilayah Timur/Q4 2024/Jadual Harga dan Sewa Kelantan 2024.xlsx",
+  "year": 2024,
+  "state": "KELANTAN",
+  "status": "ok",
+  "rows": 1752,
+  "sha256": "01ab33550c0f2445e83375b9b1801aab49a2151e3500c9ae934f07a6ff08d94a"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Southern Region Wilayah Selatan/Q4 2024/Jadual Harga dan Sewa Melaka 2024.xlsx",
+  "year": 2024,
+  "state": "MELAKA",
+  "status": "ok",
+  "rows": 1652,
+  "sha256": "83b3370de86e120ac2f38e8491f4b3375bebf611f8e0c01d89ae1808ab2602b9"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Southern Region Wilayah Selatan/Q4 2024/Jadual Harga dan Sewa Negeri Sembilan 2024.xlsx",
+  "year": 2024,
+  "state": "NEGERI SEMBILAN",
+  "status": "ok",
+  "rows": 1882,
+  "sha256": "67aec1d4309516be607b8442cb69a1256f7f7fc506a9c15275c384d9bdf79609"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/East Coast Region Wilayah Timur/Q4 2024/Jadual Harga dan Sewa Pahang 2024.xlsx",
+  "year": 2024,
+  "state": "PAHANG",
+  "status": "ok",
+  "rows": 2090,
+  "sha256": "6d8027ce514f149ae878fa1a61cb819ed621d0db6df18aa1fddfc840338af995"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Northern Region Wilayah Timur/Q4 2024/Jadual Harga dan Sewa Perak 2024.xlsx",
+  "year": 2024,
+  "state": "PERAK",
+  "status": "ok",
+  "rows": 3376,
+  "sha256": "9b9b2cad6f21197738f713996a54f21b0d78b723e5a593fd419a7cbb244ef834"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Northern Region Wilayah Timur/Q4 2024/Jadual Harga dan Sewa Perlis 2024.xlsx",
+  "year": 2024,
+  "state": "PERLIS",
+  "status": "ok",
+  "rows": 594,
+  "sha256": "1a616a7d9cdc9a30cae98a3c3383c080671d1f010946e3137faf2798ff37f0f7"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Northern Region Wilayah Timur/Q4 2024/Jadual Harga dan Sewa Pulau Pinang 2024.xlsx",
+  "year": 2024,
+  "state": "PULAU PINANG",
+  "status": "ok",
+  "rows": 2490,
+  "sha256": "336fa99e4be84f379bd503d2ff1867866e1df85b02bf948a6af2435040b9d843"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/East Malaysia Region Wilayah Malaysia Timur/Q4 2024/Jadual Harga dan Sewa Sabah 2024.xlsx",
+  "year": 2024,
+  "state": "SABAH",
+  "status": "ok",
+  "rows": 1432,
+  "sha256": "d23c004b9a7960846fbb10d03cbe66fdde8c9dc8a80840e57e4bdb4401335174"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/East Malaysia Region Wilayah Malaysia Timur/Q4 2024/Jadual Harga dan Sewa Sarawak 2024_new.xlsx",
+  "year": 2024,
+  "state": "SARAWAK",
+  "status": "ok",
+  "rows": 3194,
+  "sha256": "6c5fb25f7bbe5be8197ba9dcf0c6c147cc977f829a1b8f06b4f81ac9c4791ea5"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Central Region Wilayah Tengah/Q4 2024/Jadual Harga dan Sewa Selangor 2024.xlsx",
+  "year": 2024,
+  "state": "SELANGOR",
+  "status": "ok",
+  "rows": 8016,
+  "sha256": "95c2569afb468d996439b8e98b52d165550d5daf1ed82086e5bfb14f286d7ce8"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/East Coast Region Wilayah Timur/Q4 2024/Jadual Harga dan Sewa Terengganu 2024.xlsx",
+  "year": 2024,
+  "state": "TERENGGANU",
+  "status": "ok",
+  "rows": 950,
+  "sha256": "435da1100ad6add93cac9225b76e0bc28ec33e7e0d514bc4c7390fa9265787b1"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Central Region Wilayah Tengah/Q4 2024/Jadual Harga dan Sewa WP Kuala Lumpur 2024.xlsx",
+  "year": 2024,
+  "state": "WP KUALA LUMPUR",
+  "status": "ok",
+  "rows": 3058,
+  "sha256": "104ae1b77d2b1cf399592877973eedad6d216672b65978db86220e5849d0c0f0"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/East Malaysia Region Wilayah Malaysia Timur/Q4 2024/Jadual Harga dan Sewa WP Labuan 2024.xlsx",
+  "year": 2024,
+  "state": "WP LABUAN",
+  "status": "ok",
+  "rows": 222,
+  "sha256": "82f34806bb06c43c32a84fddd3317f9c4040d9e39fc988f47ad0de718156567f"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Central Region Wilayah Tengah/Q4 2024/Jadual Harga dan Sewa WP Putrajaya 2024.xlsx",
+  "year": 2024,
+  "state": "WP PUTRAJAYA",
+  "status": "ok",
+  "rows": 96,
+  "sha256": "9052d02062bc5196c32322a7b2eedddb3d9c7a8abd324b1574a6c97c759a9586"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Southern Region Wilayah Selatan/Q4 2025/5. Jadual Harga dan Sewa Johor 2025.xlsx",
+  "year": 2025,
+  "state": "JOHOR",
+  "status": "ok",
+  "rows": 4110,
+  "sha256": "b7a4203d63b5e42e4ae786a534c8a73e3daf5673b0e3bc6c166a6058a4a5efbc"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Northern Region Wilayah Timur/Q4 2025/10. Jadual Harga dan Sewa Kedah 2025.xlsx",
+  "year": 2025,
+  "state": "KEDAH",
+  "status": "ok",
+  "rows": 2576,
+  "sha256": "e24317b9191f7fb849b1409990396ac9c06b5a34cc1a495a8afcfe9e52173d19"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/East Coast Region Wilayah Timur/Q4 2025/13. Jadual Harga dan Sewa Kelantan 2025.xlsx",
+  "year": 2025,
+  "state": "KELANTAN",
+  "status": "ok",
+  "rows": 1820,
+  "sha256": "5079052e416dbdff7239c74395f940364be892860156cb40c68d070ca97cd798"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Southern Region Wilayah Selatan/Q4 2025/9. Jadual Harga dan Sewa Melaka 2025.xlsx",
+  "year": 2025,
+  "state": "MELAKA",
+  "status": "ok",
+  "rows": 2074,
+  "sha256": "a71984a4f3eaaa233a7ebcc288bc0040942b447f4f7ca7e2b053c34009609393"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Southern Region Wilayah Selatan/Q4 2025/8. Jadual Harga dan Sewa Negeri Sembilan 2025.xlsx",
+  "year": 2025,
+  "state": "NEGERI SEMBILAN",
+  "status": "ok",
+  "rows": 1998,
+  "sha256": "43cb87c0e957350f1c2fca0665d0343f9f11c5abde83b637c90786213ba9c32c"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/East Coast Region Wilayah Timur/Q4 2025/11.  Jadual Harga dan Sewa Pahang 2025.xlsx",
+  "year": 2025,
+  "state": "PAHANG",
+  "status": "ok",
+  "rows": 1790,
+  "sha256": "ffa019e2d597ea0950432472ce0f2b6dd41d1b1482fc7812daf1a84e12e86812"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Northern Region Wilayah Timur/Q4 2025/7. Jadual Harga dan Sewa Perak 2025.xlsx",
+  "year": 2025,
+  "state": "PERAK",
+  "status": "ok",
+  "rows": 3366,
+  "sha256": "217d530727196ea9bd9b5a4552102c41d262709c3e56e4de974561d977b1a28f"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Northern Region Wilayah Timur/Q4 2025/14. Jadual Harga dan Sewa Perlis 2025.xlsx",
+  "year": 2025,
+  "state": "PERLIS",
+  "status": "ok",
+  "rows": 620,
+  "sha256": "0cc7342ab7131b0e1434213bac40535287888200310e3e06c712e5898d0a5f3e"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Northern Region Wilayah Timur/Q4 2025/6. Jadual Harga dan Sewa Pulau Pinang 2025.xlsx",
+  "year": 2025,
+  "state": "PULAU PINANG",
+  "status": "ok",
+  "rows": 2630,
+  "sha256": "b863d31b251117f8e32062650cea235950a6a39e3ba3d8188db02293fc9d028a"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/East Malaysia Region Wilayah Malaysia Timur/Q4 2025/15-jadual-harga-dan-sewa-sabah-2025-21-1-26new.xlsx",
+  "year": 2025,
+  "state": "SABAH",
+  "status": "ok",
+  "rows": 1968,
+  "sha256": "e7e91af84562965a172253d08131381421b6c89e850fa60dbc9c903489c426a0"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/East Malaysia Region Wilayah Malaysia Timur/Q4 2025/16. Jadual Harga dan Sewa Sarawak 2025.xlsx",
+  "year": 2025,
+  "state": "SARAWAK",
+  "status": "ok",
+  "rows": 3024,
+  "sha256": "8f3601922ffd9059605669b7ca3e9f389c8e595963a796846345353e0a6c97b3"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Central Region Wilayah Tengah/Q4 2025/4. Jadual Harga dan Sewa Selangor 2025_.xlsx",
+  "year": 2025,
+  "state": "SELANGOR",
+  "status": "ok",
+  "rows": 7336,
+  "sha256": "70f70e5326bf8a3b0c1ade38f8f6bbed8727a41a1e23cf2e18aee96d96c74855"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/East Coast Region Wilayah Timur/Q4 2025/12. Jadual Harga dan Sewa Terengganu 2025.xlsx",
+  "year": 2025,
+  "state": "TERENGGANU",
+  "status": "ok",
+  "rows": 1086,
+  "sha256": "1f6125c473511638d86b02785b24241cf30b760a8da92e952772696902184cb6"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Central Region Wilayah Tengah/Q4 2025/1. Jadual Harga dan Sewa WP Kuala Lumpur 2025.xlsx",
+  "year": 2025,
+  "state": "WP KUALA LUMPUR",
+  "status": "ok",
+  "rows": 2976,
+  "sha256": "59b0cb64f5c9aec2c76b1f756d99f8aa4abdfce8a82827e798ff40aad708325d"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/East Malaysia Region Wilayah Malaysia Timur/Q4 2025/3. Jadual Harga dan Sewa WP Labuan 2025.xlsx",
+  "year": 2025,
+  "state": "WP LABUAN",
+  "status": "ok",
+  "rows": 230,
+  "sha256": "b7f2abdfd4662bb41b19aaa3b07a02b40da01b601b886abcc8dcf55e59c30b76"
+ },
+ {
+  "url": "https://napic.jpph.gov.my/storage/app/media//3-penerbitan/Shahrul/Bahagian Pasaran Harta Tanah/Central Region Wilayah Tengah/Q4 2025/2. Jadual Harga dan Sewa WP Putrajaya 2025.xlsx",
+  "year": 2025,
+  "state": "WP PUTRAJAYA",
+  "status": "ok",
+  "rows": 104,
+  "sha256": "a6579e40ae2ac081cc4d596005a90a83ff0af0282378126173567a3b2baa4118"
+ }
+]

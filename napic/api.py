@@ -2,6 +2,7 @@
 import csv
 import io
 import os
+import statistics
 import threading
 import uuid
 from pathlib import Path
@@ -110,14 +111,32 @@ def filters(state: Optional[str] = None, year: Optional[int] = None,
                 property_type=property_type, q=q, latest=latest)
 
 
+@app.get("/summary/{dataset}")
+def summary(dataset: Dataset, f: dict = Depends(filters)):
+    """Median of scheme mid-values by year, under the same filters as /data."""
+    _, rows = store.query(dataset, limit=None, **f)
+    years = {}
+    for r in rows:
+        if r["value_mid"] is not None:
+            years.setdefault(r["period_year"], []).append(r["value_mid"])
+    return {"years": [{"year": y, "schemes": len(v), "median": statistics.median(v)}
+                      for y, v in sorted(years.items())]}
+
+
 @app.get("/data/{dataset}.csv")
 def export(dataset: Dataset, f: dict = Depends(filters)):
     _, rows = store.query(dataset, limit=None, **f)
-    buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=store.COLS, extrasaction="ignore")
-    w.writeheader()
-    w.writerows(rows)
-    return StreamingResponse(iter(["\ufeff" + buf.getvalue()]), media_type="text/csv",
+    def chunks(size=2000):  # the full export is tens of MB
+        for i in range(0, max(len(rows), 1), size):
+            buf = io.StringIO()
+            w = csv.DictWriter(buf, fieldnames=store.COLS, extrasaction="ignore")
+            if i == 0:
+                buf.write("\ufeff")
+                w.writeheader()
+            w.writerows(rows[i:i + size])
+            yield buf.getvalue()
+
+    return StreamingResponse(chunks(), media_type="text/csv",
                              headers={"Content-Disposition": f"attachment; filename=napic_{dataset}.csv"})
 
 

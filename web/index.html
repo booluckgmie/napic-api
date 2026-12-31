@@ -23,6 +23,15 @@
   table { border-collapse:collapse; width:100%; font-size:.875rem; }
   th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
   td.n, th.n { text-align:right; white-space:nowrap; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
+  .tile { border:1px solid var(--line); border-radius:8px; background:var(--card); padding:10px 14px; }
+  .tile b { display:block; font-size:1.5rem; }
+  .tile span { color:var(--muted); font-size:.8125rem; }
+  h2 { font-size:1.05rem; margin:20px 0 2px; }
+  .bar { display:grid; grid-template-columns:3.5em 1fr 9em; gap:8px; align-items:center; font-size:.875rem; margin:2px 0; }
+  .bar i { display:block; height:14px; background:#2a78d6; border-radius:0 4px 4px 0; }
+  .bar span:last-child { text-align:right; }
+  @media (prefers-color-scheme: dark) { .bar i { background:#3987e5; } }
   .pager { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
   footer { margin-top:32px; }
 </style>
@@ -41,6 +50,16 @@
     <div><label for="property_type">Property type</label><input id="property_type" type="search" placeholder="e.g. terrace"></div>
   </form>
 
+  <section id="overview" hidden>
+    <div class="tiles">
+      <div class="tile"><span id="k1l"></span><b id="k1"></b><span id="k1d"></span></div>
+      <div class="tile"><span>Schemes with a value</span><b id="k2"></b><span id="k2d"></span></div>
+    </div>
+    <h2>Median by year</h2>
+    <p class="sub">Median of the scheme mid-points under the filters above. The set of schemes differs between years, so this is not a price index.</p>
+    <div id="chart"></div>
+  </section>
+
   <div id="status" role="status" aria-live="polite"></div>
   <div class="scroll"><table>
     <thead><tr><th>State</th><th>Year</th><th>Scheme</th><th>Location</th><th>Type</th><th class="n">Value (RM)</th><th class="n">Change %</th><th>Source</th></tr></thead>
@@ -57,7 +76,7 @@
 <script>
 const $ = id => document.getElementById(id);
 const LIMIT = 50;
-let offset = 0, total = 0, timer, seq = 0;
+let offset = 0, total = 0, timer, seq = 0, sseq = 0;
 
 function params() {
   const p = new URLSearchParams();
@@ -105,7 +124,36 @@ async function load() {
     if (my === seq) $("status").textContent = `Could not load data (${e.message}).`;
   }
 }
-const reset = () => { offset = 0; load(); };
+async function overview() {
+  const my = ++sseq, set = $("dataset").value, p = params();
+  p.delete("year");  // the chart always shows every year
+  const r = await fetch(`/summary/${set}?${p}`);
+  if (!r.ok || my !== sseq) return;
+  const years = (await r.json()).years;
+  $("overview").hidden = !years.length;
+  if (!years.length) return;
+  const picked = years.find(y => String(y.year) === $("year").value) || years[years.length - 1];
+  const prev = years.find(y => y.year === picked.year - 1);
+  $("k1l").textContent = `Median ${set === "price" ? "price" : "monthly rent"}, ${picked.year}`;
+  $("k1").textContent = "RM " + rm(Math.round(picked.median));
+  $("k1d").textContent = prev ? `${picked.median >= prev.median ? "▲" : "▼"} ${Math.abs((picked.median / prev.median - 1) * 100).toFixed(1)}% vs ${prev.year}` : "";
+  $("k2").textContent = picked.schemes.toLocaleString();
+  $("k2d").textContent = `in ${picked.year}`;
+  const max = Math.max(...years.map(y => y.median));
+  $("chart").replaceChildren(...years.map(y => {
+    const row = document.createElement("div"), label = document.createElement("span"),
+          track = document.createElement("span"), bar = document.createElement("i"),
+          value = document.createElement("span");
+    row.className = "bar";
+    row.title = `${y.year}: ${y.schemes.toLocaleString()} schemes`;
+    label.textContent = y.year;
+    bar.style.width = `${y.median / max * 100}%`;
+    value.textContent = "RM " + rm(Math.round(y.median));
+    track.append(bar); row.append(label, track, value);
+    return row;
+  }));
+}
+const reset = () => { offset = 0; load(); overview(); };
 $("f").addEventListener("submit", e => { e.preventDefault(); reset(); });
 ["dataset", "state", "year"].forEach(id => $(id).addEventListener("change", reset));
 ["q", "location", "property_type"].forEach(id => $(id).addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(reset, 300); }));
@@ -119,6 +167,7 @@ fetch("/coverage").then(r => r.json()).then(c => {
   [...years].sort().reverse().forEach(y => $("year").append(new Option(y, y)));
 }).catch(() => {});
 load();
+overview();
 </script>
 </body>
 </html>

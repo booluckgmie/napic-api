@@ -24,7 +24,7 @@ ALIASES = {"WP KL": "WP KUALA LUMPUR", "WPKL": "WP KUALA LUMPUR", "KUALA LUMPUR"
            "LABUAN": "WP LABUAN", "PUTRAJAYA": "WP PUTRAJAYA", "N. SEMBILAN": "NEGERI SEMBILAN"}
 COLS = ["url", "state", "dataset", "report_year", "period_year", "property_type", "location",
         "scheme", "sample_size", "avg_land_sm", "avg_floor_sm", "value_raw", "value_min",
-        "value_max", "value_mid", "change_pct", "years_inferred", "sheet"]
+        "value_max", "value_mid", "change_pct", "gross_yield_pct", "years_inferred", "sheet"]
 
 
 def norm_state(s):
@@ -33,8 +33,10 @@ def norm_state(s):
 
 
 INTS = {"report_year", "period_year", "years_inferred"}
-REALS = {"sample_size", "avg_land_sm", "avg_floor_sm", "value_min", "value_max", "value_mid", "change_pct"}
+REALS = {"sample_size", "avg_land_sm", "avg_floor_sm", "value_min", "value_max", "value_mid", "change_pct",
+         "gross_yield_pct"}
 FILE_COLS = ["url", "year", "state", "status", "rows", "sha256"]
+CSV_COLS = [c for c in COLS if c != "url"]
 
 
 def connect():
@@ -62,15 +64,18 @@ def build(path):
     tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     tmp.unlink(missing_ok=True)
     con = _open(tmp)
+    manifest = SNAPSHOT / "files.json"
+    files = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else []
     with con:
-        for f in sorted(SNAPSHOT.glob("*/*.csv")):
-            with f.open(newline="", encoding="utf-8") as fh:
+        for r in files:
+            con.execute("INSERT INTO files VALUES (?,?,?,?,?,?,NULL,NULL)", [r[c] for c in FILE_COLS])
+            data = SNAPSHOT / str(r["year"]) / f"{slug(r['state'])}.csv"
+            if not r["rows"] or not data.exists():
+                continue
+            with data.open(newline="", encoding="utf-8") as fh:
                 con.executemany(f"INSERT INTO observations VALUES ({','.join('?' * len(COLS))})",
-                                [[_typed(c, r[c]) for c in COLS] for r in csv.DictReader(fh)])
-        manifest = SNAPSHOT / "files.json"
-        if manifest.exists():
-            for r in json.loads(manifest.read_text(encoding="utf-8")):
-                con.execute("INSERT INTO files VALUES (?,?,?,?,?,?,NULL,NULL)", [r[c] for c in FILE_COLS])
+                                [[r["url"] if c == "url" else _typed(c, row[c]) for c in COLS]
+                                 for row in csv.DictReader(fh)])
     con.close()
     os.replace(tmp, path)
 
@@ -88,15 +93,17 @@ def slug(state):
 def export():
     """Write data/{report_year}/{state}.csv and data/files.json from the database."""
     con = connect()
-    groups = con.execute("SELECT DISTINCT report_year, state FROM observations").fetchall()
+    groups = con.execute("SELECT DISTINCT report_year, state FROM observations "
+                         "WHERE url NOT LIKE 'upload:%'").fetchall()
     for year, state in groups:
         out = SNAPSHOT / str(year) / f"{slug(state)}.csv"
         out.parent.mkdir(parents=True, exist_ok=True)
         with out.open("w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh, lineterminator="\n")
-            w.writerow(COLS)
-            w.writerows(con.execute(f"SELECT {', '.join(COLS)} FROM observations "
-                                    "WHERE report_year=? AND state=? ORDER BY url, sheet, rowid", (year, state)))
+            w.writerow(CSV_COLS)
+            w.writerows(con.execute(f"SELECT {', '.join(CSV_COLS)} FROM observations "
+                                    "WHERE report_year=? AND state=? AND url NOT LIKE 'upload:%' "
+                                    "ORDER BY url, sheet, rowid", (year, state)))
     files = [dict(r) for r in con.execute(f"SELECT {', '.join(FILE_COLS)} FROM files "
                                           "WHERE url NOT LIKE 'upload:%' ORDER BY year, state, url")]
     con.close()
@@ -195,7 +202,7 @@ def query(dataset, state=None, year=None, report_year=None, location=None,
                     ORDER BY report_year DESC) AS rk FROM ({sql})) WHERE rk=1"""
     con = connect()
     total = con.execute(f"SELECT COUNT(*) FROM ({sql})", args).fetchone()[0]
-    page = f"{sql} ORDER BY state, period_year, property_type, location, scheme"
+    page = f"{sql} ORDER BY period_year DESC, state, property_type, location, scheme"
     if limit is not None:
         page += f" LIMIT {int(limit)} OFFSET {int(offset)}"
     rows = [dict(r) for r in con.execute(page, args)]

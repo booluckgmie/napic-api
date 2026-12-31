@@ -33,7 +33,7 @@ def workbook(year, header_years=True):
     price.append(["Nota: ND - tiada data"])
     rent.append(["CONDOMINIUM"])
     rent.append(["Bahagian Miri"])
-    rent.append(["Serene Height", 150, None, "950 - 1,300"])
+    rent.append(["Serene Height", 150, None, "950 - 1,300", "Stable", 4.5])
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()
@@ -54,7 +54,10 @@ def test_upload_query_and_latest():
     # 2021 is in both reports: the 2022 report wins by default.
     assert {r["report_year"] for r in client.get("/data/price?year=2021").json()["data"]} == {2022}
     assert client.get("/data/price?year=2021&latest=false").json()["total"] == 4
-    assert client.get("/data/rent?year=2022").json()["data"][0]["value_mid"] == 1125
+    r = client.get("/data/rent?year=2022").json()["data"][0]
+    assert (r["value_mid"], r["change_pct"], r["gross_yield_pct"]) == (1125, 0.0, 4.5)
+    s = client.get("/summary/price").json()["years"]
+    assert [y["year"] for y in s] == [2020, 2021, 2022]
     assert client.get("/data/price.csv").text.startswith("\ufeffurl,state")
 
 
@@ -88,14 +91,32 @@ def test_key_required(monkeypatch):
 
 
 def test_snapshot_round_trip():
-    upload(2022)
-    before = client.get("/data/price?report_year=2022").json()
+    con = store.connect()
+    store.save(con, "https://napic.jpph.gov.my/x.xlsx", 2018, "JOHOR", workbook(2018))
+    con.close()
+    before = client.get("/data/price?report_year=2018").json()
     store.export()
     (store.DATA / "napic.db").unlink()
-    assert client.get("/data/price?report_year=2022").json() == before
+    assert before["total"] and client.get("/data/price?report_year=2018").json() == before
 
 
 def test_vercel_is_read_only(monkeypatch):
     monkeypatch.setenv("VERCEL", "1")
     assert client.post("/ingest", json={}).status_code == 403
     assert "NAPIC" in client.get("/").text
+
+
+def test_messy_cells_and_non_residential_sheets():
+    from napic.parse import parse_workbook, property_type, value_range
+    assert value_range("180,000 - 250.000", money=True) == (180000, 250000)
+    assert value_range("1,500 - 2, 200*", money=True) == (1500, 2200)
+    assert value_range(",", money=True) == value_range("000 - 000", money=True) == (None, None)
+    assert property_type("DOUBLE STOREY SEMI - DETACH") == "DOUBLE STOREY SEMI-DETACHED"
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "2.3"
+    for row in (["Harga Kedai"], ["Prices of Shop"], [], [], [], ["Scheme", "Floor", 2020, 2021], [], ["Lot 1", 90, 1, 2]):
+        ws.append(row)
+    buf = io.BytesIO()
+    wb.save(buf)
+    assert parse_workbook(buf.getvalue(), 2021)[0] == []
