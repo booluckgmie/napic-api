@@ -1,1 +1,1 @@
-[{"n":"Taman Cenderawasih","t":"SINGLE STOREY TERRACE","g":"terrace","l":"Kunak","p":{"2022":220000,"2025":228000},"r":{"2024":665,"2025":675},"y":3.0,"s":2},{"n":"Taman Sri Idaman","t":"DOUBLE STOREY LOW-COST TERRACE","g":"terrace","l":"Kunak","p":{},"r":{"2025":500},"y":3.0,"s":null}]
+[{"n":"Taman Cenderawasih","t":"SINGLE STOREY TERRACE","g":"terrace","l":"Kunak","p":{"2025":228000,"2022":220000},"r":{"2024":665,"2025":675},"y":3.0,"s":2},{"n":"Taman Sri Idaman","t":"DOUBLE STOREY LOW-COST TERRACE","g":"terrace","l":"Kunak","p":{},"r":{"2025":500},"y":3.0,"s":null}]
