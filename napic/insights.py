@@ -193,9 +193,29 @@ def build():
         states[state] = {"history": {d: medians(v[v.dataset == d]) for d in ("price", "rent")},
                          "index": {d: chain(p[p.dataset == d]) for d in ("price", "rent")}}
     priced = df[df.dataset == "price"]
+    # National figures for the Dashboard page.
+    types = {g: {"history": {d: medians(df[(df.grp == g) & (df.dataset == d)]) for d in ("price", "rent")},
+                 "index": {d: chain(pairs[(pairs.grp == g) & (pairs.dataset == d)]) for d in ("price", "rent")}}
+             for g in ("terrace", "highrise", "semi", "detached")}
+    ratio = pairs[pairs.dataset == "price"].ratio
+    now = priced[priced.period_year == last]
+    market = {
+        "schemes": len(now),
+        "up": round(100 * float((ratio > 1).mean())), "down": round(100 * float((ratio < 1).mean())),
+        "flat": round(100 * float((ratio == 1).mean())),
+        "bands": [{"max": m, "share": round(100 * float((now.value_mid <= m).mean()))}
+                  for m in (300_000, 500_000, 800_000)],
+    }
+    for state, entry in states.items():
+        p19 = priced[(priced.state == state) & (priced.period_year == 2019)].value_mid
+        income = state_income.get(state)
+        entry["multiple2019"] = (round(float(p19.median()) / (12 * income), 1)
+                                 if income and len(p19) >= MIN_PAIRS else None)
     summary = {
         "year": last,
         "areas": areas,
+        "types": types,
+        "market": market,
         "states": states,
         "national": {
             "history": {d: medians(df[df.dataset == d]) for d in ("price", "rent")},
