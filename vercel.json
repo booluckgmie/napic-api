@@ -1,4 +1,8 @@
 {
+  "framework": null,
+  "installCommand": "npm --prefix frontend ci",
+  "buildCommand": "npm --prefix frontend run build",
+  "outputDirectory": "frontend/dist",
   "rewrites": [{ "source": "/:path*", "destination": "/api/index?__p=/:path*" }],
-  "functions": { "api/index.py": { "includeFiles": "{data/**,web/**,napic/**,catalog.csv}" } }
+  "functions": { "api/index.py": { "includeFiles": "{data/**,napic/**,catalog.csv}" } }
 }

@@ -1,3 +1,6 @@
 tests/
 data/raw/
 data/napic.db
+frontend/node_modules/
+frontend/dist/
+geo/

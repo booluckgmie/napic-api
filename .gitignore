@@ -6,3 +6,5 @@ __pycache__/
 data/raw/
 data/napic.db
 data/*.tmp
+node_modules/
+frontend/dist/

@@ -1,0 +1,46 @@
+:root {
+  /* Spacing: 8-point grid */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px;
+  --r1: 8px; --r2: 16px; --r3: 24px;
+
+  /* Type: four sizes, no others */
+  --t-hero: clamp(56px, 9vw, 88px);
+  --t-head: 20px;
+  --t-body: 16px;
+  --t-meta: 12px;
+
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+
+  /* Neutral surfaces (light) */
+  --bg: #e9eef2;
+  --ink: #111a22;
+  --ink-2: #52616e;
+  --line: rgba(17, 26, 34, .12);
+  --glass: rgba(255, 255, 255, .74);
+  --glass-2: rgba(255, 255, 255, .56);
+  --solid: #fff;
+  --water: #3f5566;
+  --water-2: #6b8497;
+  --map-fill: #1d3347;
+  --glow-a: rgba(170, 205, 235, .55);
+  --glow-b: rgba(255, 255, 255, .8);
+
+  /* The one alert state. Used for a single item at a time. */
+  --alert: #c2500a;
+}
+:root[data-theme="dark"] {
+  --bg: #0a0f14;
+  --ink: #eef3f7;
+  --ink-2: #9fb0bf;
+  --line: rgba(226, 238, 248, .14);
+  --glass: rgba(18, 26, 34, .72);
+  --glass-2: rgba(28, 39, 50, .52);
+  --solid: #131b23;
+  --water: #9db8cc;
+  --water-2: #5f7c93;
+  --map-fill: #bcd6ea;
+  --glow-a: rgba(72, 116, 160, .30);
+  --glow-b: rgba(40, 60, 90, .35);
+  --alert: #ff8a3d;
+}

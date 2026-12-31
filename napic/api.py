@@ -9,7 +9,8 @@ from pathlib import Path
 from typing import List, Literal, Optional
 
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, UploadFile
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from . import store
@@ -30,11 +31,6 @@ def auth(x_api_key: Optional[str] = Header(None)):
 class IngestRequest(BaseModel):
     years: Optional[List[int]] = None   # None = every year in the catalog
     states: Optional[List[str]] = None  # None = every state
-
-
-@app.get("/", include_in_schema=False, response_class=HTMLResponse)
-def home():
-    return (Path(__file__).resolve().parent.parent / "web" / "index.html").read_text(encoding="utf-8")
 
 
 @app.get("/health")
@@ -145,3 +141,9 @@ def data(dataset: Dataset, f: dict = Depends(filters),
          limit: int = Query(100, ge=1, le=5000), offset: int = Query(0, ge=0)):
     total, rows = store.query(dataset, limit=limit, offset=offset, **f)
     return {"total": total, "limit": limit, "offset": offset, "data": rows}
+
+
+# Locally, serve the built dashboard too. On Vercel the CDN serves it.
+DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+if DIST.exists():
+    app.mount("/", StaticFiles(directory=DIST, html=True))

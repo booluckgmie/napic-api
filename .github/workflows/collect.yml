@@ -30,6 +30,11 @@ jobs:
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-scraper.txt pytest httpx
       - run: python -m pytest -q tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the dashboard builds
+        run: npm --prefix frontend ci && npm --prefix frontend run build
       - name: Download and parse
         env:
           YEAR: ${{ inputs.year }}
@@ -41,12 +46,13 @@ jobs:
           if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then exit "$rc"; fi
           echo "INGEST_RC=$rc" >> "$GITHUB_ENV"
           python cli.py export
+          python cli.py insights
           python cli.py coverage | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit changes (only if data changed)
         run: |
           git config user.name  "napic-bot"
           git config user.email "napic-bot@users.noreply.github.com"
-          git add data
+          git add data frontend/public/insights
           if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
           git commit -m "data: update NAPIC snapshot ($(date -u +%Y-%m-%d))"
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push

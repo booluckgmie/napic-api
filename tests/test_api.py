@@ -103,7 +103,6 @@ def test_snapshot_round_trip():
 def test_vercel_is_read_only(monkeypatch):
     monkeypatch.setenv("VERCEL", "1")
     assert client.post("/ingest", json={}).status_code == 403
-    assert "NAPIC" in client.get("/").text
 
 
 def test_messy_cells_and_non_residential_sheets():
@@ -120,3 +119,18 @@ def test_messy_cells_and_non_residential_sheets():
     buf = io.BytesIO()
     wb.save(buf)
     assert parse_workbook(buf.getvalue(), 2021)[0] == []
+
+
+def test_insights_helpers():
+    import pandas as pd
+    from napic import insights
+    geo = insights.districts()
+    lookup, members = insights.area_lookup(geo)
+    assert insights.area_of("SELANGOR", "Hulu Langat", lookup) == "Ulu Langat"
+    assert insights.area_of("SARAWAK", "Bahagian Miri", lookup) == "Miri"
+    assert insights.area_of("WP KUALA LUMPUR", "Mukim Batu", lookup) == "Kuala Lumpur"
+    assert len(members[("SARAWAK", "Miri")]) == 5
+    assert insights.group("DOUBLE STOREY SEMI-DETACHED") == "semi"
+    pairs = pd.DataFrame({"report_year": [2019] * 20 + [2020] * 20, "ratio": [1.1] * 20 + [1.0] * 20})
+    assert insights.chain(pairs) == {2018: 100.0, 2019: 110.0, 2020: 110.0}
+    assert insights.chain(pairs.head(5)) == {}

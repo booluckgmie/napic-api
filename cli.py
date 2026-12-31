@@ -1,4 +1,4 @@
-"""python cli.py ingest [--year 2022 ...] [--state "WP KL" ...] | export | coverage"""
+"""python cli.py ingest [--year 2022 ...] [--state "WP KL" ...] | export | insights | coverage"""
 import argparse
 import json
 import sys
@@ -6,7 +6,7 @@ import sys
 from napic import store
 
 p = argparse.ArgumentParser()
-p.add_argument("command", choices=["ingest", "export", "coverage"])
+p.add_argument("command", choices=["ingest", "export", "coverage", "insights"])
 p.add_argument("--year", type=int, action="append")
 p.add_argument("--state", action="append")
 a = p.parse_args()
@@ -18,6 +18,10 @@ if a.command == "ingest":
             print(f"{r['status']}: {r['url']} {r.get('error', '')}")
     if not res or any(r["status"] != "ok" for r in res):
         sys.exit(2)  # 2 = ran to the end, but not every file was read
+elif a.command == "insights":
+    from napic import insights  # needs pandas
+
+    print(insights.build()["coverage"])
 elif a.command == "export":
     store.export()
 else:
