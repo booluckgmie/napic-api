@@ -183,7 +183,7 @@ export default function Dashboard({ t }) {
       <div className="chips">
         {RATES.map((r) => <button key={r} aria-pressed={rate === r} onClick={() => setRate(r)}>{r}%</button>)}
       </div>
-      <p className="meta">{t.buyNatNote(pairs.length)}</p>
+      <p className="meta">{t.buyNatNote(pairs.length, `${year - data.recent + 1}–${year}`)}</p>
     </>
   );
 

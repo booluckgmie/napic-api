@@ -138,7 +138,7 @@ export default function Explore({ t }) {
           )}
           {here && state.m === "fair" && (
             <>
-              <Strip low={here.list[0]} q1={quantile(here.list, 0.25)} q3={quantile(here.list, 0.75)} high={here.list[here.list.length - 1]}
+              <Strip low={quantile(here.list, 0.05)} q1={quantile(here.list, 0.25)} q3={quantile(here.list, 0.75)} high={quantile(here.list, 0.95)}
                 value={ask[kind]} format={rm} labels={{ all: t.middle, you: t.yourFigure, middle: t.middleHalf }} />
               <dl className="facts">
                 <div><dt>{t.middle}</dt><dd>{rm(quantile(here.list, 0.25))} – {rm(quantile(here.list, 0.75))}</dd></div>

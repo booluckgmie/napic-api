@@ -129,6 +129,8 @@ figure { margin: 0; }
 .dot.now { background: var(--water); }
 .track .dot { position: absolute; top: -5px; margin-left: -6px; }
 .readout { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s1); }
+.lines svg:focus:not(:focus-visible) { outline: none; }
+.houses + .chips { margin-top: var(--s2); }
 .lines svg { display: block; overflow: visible; touch-action: pan-y; }
 .lines text { font-size: var(--t-meta); fill: var(--ink-2); }
 .lines text.end { fill: var(--ink); font-weight: 700; }

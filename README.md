@@ -110,7 +110,7 @@ Parser rules that differ from the notebooks:
 - Columns right of the table are ignored (Selangor 2019 sheet `4.3` has working columns with their own year headers).
 - Change above 200% and gross yield above 50% are left blank (Putrajaya 2019 has prices in the change column).
 - `district` is added to every row (`napic/treat.py`). Putrajaya's precinct comes from the scheme name, and floor rows keep the name of their scheme.
-- Explore uses each scheme's latest figure from the last three years. National figures on the Dashboard use the latest year only.
+- Explore uses each scheme's latest figure from the last three years. National price figures on the Dashboard use the latest year only; buy or rent and yield use the last three years.
 - Property type spellings are merged, e.g. `SEMI - DETACH` and `SEMI-DETACHED`.
 
 Known limits:
