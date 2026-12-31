@@ -1,0 +1,55 @@
+name: collect
+
+on:
+  schedule:
+    - cron: "17 2 * * 1"   # Mondays 10:17 MYT; NAPIC publishes these tables yearly
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Report year (blank = all)"
+      state:
+        description: "State, e.g. WP KL (blank = all)"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-scraper.txt pytest httpx
+      - run: python -m pytest -q tests
+      - name: Download and parse
+        env:
+          YEAR: ${{ inputs.year }}
+          STATE: ${{ inputs.state }}
+        run: |
+          python cli.py ingest ${YEAR:+--year "$YEAR"} ${STATE:+--state "$STATE"}
+          python cli.py export
+          python cli.py coverage | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit changes (only if data changed)
+        run: |
+          git config user.name  "napic-bot"
+          git config user.email "napic-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
+          git commit -m "data: update NAPIC snapshot ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push
+      - name: Fail if nothing could be read
+        run: |
+          python - <<'PY'
+          import json, sys
+          files = json.load(open("data/files.json"))
+          sys.exit(0 if any(f["rows"] for f in files) else "no workbook could be downloaded and parsed")
+          PY

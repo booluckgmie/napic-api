@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.vercel/
+.env
+data/raw/
+data/napic.db
+data/*.tmp

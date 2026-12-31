@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAPIC price and rental data</title>
+<style>
+  :root { --bg:#fff; --fg:#1b1f24; --muted:#5b6670; --line:#d9dee3; --card:#f6f8fa; --accent:#0b5cad; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1317; --fg:#e6e9ec; --muted:#98a3ad; --line:#2a323a; --card:#171d23; --accent:#6cb2ff; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.4rem; margin:0 0 2px; }
+  .sub, #status, footer, label { color:var(--muted); font-size:.875rem; }
+  a { color:var(--accent); }
+  form { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:16px 0; }
+  input, select, button { width:100%; font:inherit; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px 10px; }
+  button { width:auto; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:.875rem; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  td.n, th.n { text-align:right; white-space:nowrap; }
+  .pager { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+  footer { margin-top:32px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>NAPIC house price and rental data</h1>
+  <p class="sub">Unofficial copy of the NAPIC annual "Jadual Harga dan Sewa" tables. Check figures against the source workbook linked on each row.</p>
+
+  <form id="f">
+    <div><label for="dataset">Table</label><select id="dataset"><option value="price">Price (RM)</option><option value="rent">Monthly rent (RM)</option></select></div>
+    <div><label for="state">State</label><select id="state"><option value="">All states</option></select></div>
+    <div><label for="year">Year</label><select id="year"><option value="">All years</option></select></div>
+    <div><label for="q">Scheme</label><input id="q" type="search" placeholder="e.g. Taman Melawati"></div>
+    <div><label for="location">Location</label><input id="location" type="search" placeholder="e.g. Mukim Batu"></div>
+    <div><label for="property_type">Property type</label><input id="property_type" type="search" placeholder="e.g. terrace"></div>
+  </form>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <div class="scroll"><table>
+    <thead><tr><th>State</th><th>Year</th><th>Scheme</th><th>Location</th><th>Type</th><th class="n">Value (RM)</th><th class="n">Change %</th><th>Source</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <div class="pager">
+    <button id="prev" type="button">&larr; Previous</button>
+    <span id="page"></span>
+    <button id="next" type="button">Next &rarr;</button>
+  </div>
+
+  <footer><a id="csv" href="/data/price.csv">Download these results as CSV</a> &middot; <a href="/docs">API docs</a> &middot; <a href="/coverage">Coverage</a></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const LIMIT = 50;
+let offset = 0, total = 0, timer, seq = 0;
+
+function params() {
+  const p = new URLSearchParams();
+  ["state", "year", "q", "location", "property_type"].forEach(id => {
+    if ($(id).value.trim()) p.set(id, $(id).value.trim());
+  });
+  return p;
+}
+function cell(tr, value, cls) {
+  const td = tr.insertCell();
+  td.textContent = value ?? "";
+  if (cls) td.className = cls;
+  return td;
+}
+const rm = v => v == null ? "" : v.toLocaleString("en-MY");
+
+async function load() {
+  const my = ++seq, set = $("dataset").value, p = params();
+  $("csv").href = `/data/${set}.csv?${p}`;
+  p.set("limit", LIMIT); p.set("offset", offset);
+  $("status").textContent = "Loading…";
+  try {
+    const r = await fetch(`/data/${set}?${p}`);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    if (my !== seq) return;
+    total = d.total;
+    $("status").textContent = total ? `${total.toLocaleString()} rows` : "Nothing matches, or no data has been collected yet.";
+    $("rows").replaceChildren();
+    d.data.forEach(x => {
+      const tr = $("rows").insertRow();
+      cell(tr, x.state); cell(tr, x.period_year); cell(tr, x.scheme); cell(tr, x.location); cell(tr, x.property_type);
+      cell(tr, x.value_min == null ? x.value_raw : x.value_min === x.value_max ? rm(x.value_min) : `${rm(x.value_min)} to ${rm(x.value_max)}`, "n");
+      cell(tr, x.change_pct, "n");
+      const td = cell(tr, "");
+      if (/^https:/.test(x.url)) {
+        const a = Object.assign(document.createElement("a"), { href: x.url, textContent: x.report_year, rel: "noopener" });
+        td.append(a);
+      } else td.textContent = x.report_year;
+    });
+    $("page").textContent = total ? `${offset + 1}–${Math.min(offset + LIMIT, total)}` : "";
+    $("prev").disabled = offset === 0;
+    $("next").disabled = offset + LIMIT >= total;
+  } catch (e) {
+    if (my === seq) $("status").textContent = `Could not load data (${e.message}).`;
+  }
+}
+const reset = () => { offset = 0; load(); };
+$("f").addEventListener("submit", e => { e.preventDefault(); reset(); });
+["dataset", "state", "year"].forEach(id => $(id).addEventListener("change", reset));
+["q", "location", "property_type"].forEach(id => $(id).addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(reset, 300); }));
+$("prev").addEventListener("click", () => { offset = Math.max(0, offset - LIMIT); load(); });
+$("next").addEventListener("click", () => { offset += LIMIT; load(); });
+
+fetch("/coverage").then(r => r.json()).then(c => {
+  Object.keys(c.grid).sort().forEach(s => $("state").append(new Option(s, s)));
+  // A report holds its own year and the one before.
+  const years = new Set(c.years.flatMap(y => [y, y - 1]));
+  [...years].sort().reverse().forEach(y => $("year").append(new Option(y, y)));
+}).catch(() => {});
+load();
+</script>
+</body>
+</html>
